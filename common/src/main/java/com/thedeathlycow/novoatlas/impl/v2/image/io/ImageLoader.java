@@ -1,6 +1,5 @@
 package com.thedeathlycow.novoatlas.impl.v2.image.io;
 
-import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -21,7 +20,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Optional;
 import java.util.concurrent.*;
-import java.util.function.Supplier;
 
 public final class ImageLoader {
     public static final Codec<ImageLoader> DIRECT_CODEC = RecordCodecBuilder.create(
@@ -39,11 +37,9 @@ public final class ImageLoader {
     private final ConcurrentMap<Identifier, CompletableFuture<ImageData>> registry = new ConcurrentHashMap<>();
     private final Executor executor = Util.backgroundExecutor();
     private final ImageDataProvider<?> dataProvider;
-    private final Supplier<ResourceIndex<?>> index;
 
     public ImageLoader(ImageDataProvider<?> dataProvider) {
         this.dataProvider = dataProvider;
-        this.index = Suppliers.memoize(this.dataProvider::getResourceIndex);
     }
 
     public static MapCodec<Holder<ImageLoader>> codecWithFallback(String fieldName, ResourceKey<ImageLoader> fallbackKey) {
@@ -81,7 +77,7 @@ public final class ImageLoader {
     }
 
     private ImageData loadImage(Identifier cleanId) throws IOException {
-        Resource resource = this.index.get().get(cleanId);
+        Resource resource = this.dataProvider.getResourceIndex().get(cleanId);
 
         if (resource == null) {
             throw new IOException("Unknown image in registry: [" + this.dataProvider.registryId() + "]: " + cleanId);
