@@ -7,17 +7,22 @@ import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.Mth;
 
 public abstract class AtlasMap<T> {
     protected final ImageTransform transform;
     protected final ImageSampler data;
     protected final int minBlockX, minBlockZ, maxBlockX, maxBlockZ, widthX, widthZ;
 
-    public AtlasMap(ImageTransform transform, ImageSampler sampler) {
+    public AtlasMap(ImageTransform transform, ImageSampler sampler, ImageLoader loader) {
         this.transform = transform;
         this.data = sampler;
-        this.widthX = this.transform.scaling().horizontalScale().value() * this.data.width();
-        this.widthZ = this.transform.scaling().horizontalScale().value() * this.data.height();
+        this.widthX = (int) (this.transform.scaling().horizontalScale().value() * this.data.width(loader));
+        this.widthZ = (int) (this.transform.scaling().horizontalScale().value() * this.data.height(loader));
+        this.minBlockX = (int) Math.round(transform.getRelativeOffsetX());
+        this.minBlockZ = (int) Math.round(transform.getRelativeOffsetZ());
+        this.maxBlockX = this.minBlockX + this.widthX;
+        this.maxBlockZ = this.minBlockZ + this.widthZ;
 
     }
 

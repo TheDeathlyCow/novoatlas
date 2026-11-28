@@ -42,7 +42,6 @@ public record ImageDensityFunction(
 
         @Override
         public void sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
-            if (volume.minBlockX() < map.
         }
 
         @Override
