@@ -33,7 +33,7 @@ public final class GrayscaleImageData implements ImageData {
         return this.pixels[z * this.width() + x];
     }
 
-    public static GrayscaleImageData  fromBufferedImage(BufferedImage image) {
+    public static GrayscaleImageData fromBufferedImage(BufferedImage image) {
         int width = image.getWidth();
         int height = image.getHeight();
 
