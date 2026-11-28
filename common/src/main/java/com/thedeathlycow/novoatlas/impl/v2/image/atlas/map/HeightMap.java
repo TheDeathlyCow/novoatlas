@@ -10,7 +10,7 @@ import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
 
-public final class HeightMap {
+public final class HeightMap extends AtlasMap<Integer> {
     public static final Codec<HeightMap> DIRECT_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     ImageTransform.CODEC
@@ -23,12 +23,8 @@ public final class HeightMap {
     );
     public static final Codec<Holder<HeightMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.HEIGHT_MAP, DIRECT_CODEC, false);
 
-    private final ImageTransform transform;
-    private final ImageSampler data;
-
     public HeightMap(ImageTransform transform, ImageSampler data) {
-        this.transform = transform;
-        this.data = data;
+        super(transform, data);
     }
 
     public int getHeightValue(int coordX, int coordZ, ImageTransform baseTransform) {
@@ -51,4 +47,5 @@ public final class HeightMap {
 
         return (int) Math.round(mergedTransform.getVerticalScaleValue() * height + mergedTransform.getStartingY());
     }
+
 }
