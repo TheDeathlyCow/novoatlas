@@ -11,6 +11,9 @@ import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bicubic;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bilinear;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Lanczos;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.NearestNeighbour;
+import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageDataProvider;
+import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
+import com.thedeathlycow.novoatlas.impl.v2.image.io.ResourceIndex;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.SingleImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasBuiltinRegistries;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
@@ -23,15 +26,20 @@ import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
 
 public class NovoAtlasFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         NovoAtlas.init();
 
+        DynamicRegistries.register(NovoAtlasRegistries.IMAGE_LOADER, ImageLoader.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.HEIGHT_MAP, HeightMap.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.BIOME_MAP, BiomeMap.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.COLOR_MAPPING, ColorMappingData.DIRECT_CODEC);
+
+        Registry.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("grayscale_16_bit"), ImageDataProvider.Grayscale16Bit.CODEC);
+        Registry.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("color_32_bit"), ImageDataProvider.Color32Bit.CODEC);
 
         Registry.register(NovoAtlasBuiltinRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("single_image"), SingleImageSampler.CODEC);
 
@@ -52,6 +60,9 @@ public class NovoAtlasFabric implements ModInitializer {
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-blend-to-random-example"), mod, activation);
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-cave-biome-example"), mod, activation);
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-no-caves-example"), mod, activation);
+
+        ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(NovoAtlasRegistries.GRAYSCALE_IMAGES.identifier(), ResourceIndex.GRAYSCALE_IMAGES);
+        ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(NovoAtlasRegistries.COLOR_IMAGES.identifier(), ResourceIndex.COLOR_IMAGES);
     }
 
     private static void addDefaultAlias(Registry<?> registry, Identifier id) {

@@ -24,7 +24,7 @@ public final class SingleImageSampler implements ImageSampler {
     }
 
     @Override
-    public int getPixelValue(int pixelX, int pixelZ, ImageLoader<? extends ImageData> loader) {
+    public int getPixelValue(int pixelX, int pixelZ, ImageLoader loader) {
         return this.getImageData(loader).getPixelValue(pixelX, pixelZ);
     }
 
@@ -34,16 +34,16 @@ public final class SingleImageSampler implements ImageSampler {
     }
 
     @Override
-    public int width(ImageLoader<? extends ImageData> loader) {
+    public int width(ImageLoader loader) {
         return this.getImageData(loader).width();
     }
 
     @Override
-    public int height(ImageLoader<? extends ImageData> loader) {
+    public int height(ImageLoader loader) {
         return this.getImageData(loader).height();
     }
 
-    private ImageData getImageData(ImageLoader<? extends ImageData> loader) {
+    private ImageData getImageData(ImageLoader loader) {
         if (this.data == null) {
             this.data = loader.get(this.imageId).join();
         }

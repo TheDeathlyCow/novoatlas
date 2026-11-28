@@ -50,7 +50,7 @@ public record Scaling(
     public record InterpolatedScale(Optional<Interpolator> interpolation, float value) {
         public static final InterpolatedScale DEFAULT = new InterpolatedScale(Optional.empty(), 1.0f);
 
-        private static final Codec<InterpolatedScale> BASE_CODEC = RecordCodecBuilder.create(
+        private static final Codec<InterpolatedScale> MAP_CODEC = RecordCodecBuilder.create(
                 instance -> instance.group(
                         Interpolator.BASE_CODEC.codec()
                                 .optionalFieldOf("interpolation")
@@ -73,7 +73,7 @@ public record Scaling(
                         }
                 );
 
-        public static final Codec<InterpolatedScale> CODEC = Codec.withAlternative(BASE_CODEC, FLOAT_CODEC);
+        public static final Codec<InterpolatedScale> CODEC = Codec.withAlternative(MAP_CODEC, FLOAT_CODEC);
 
         public InterpolatedScale(float value) {
             this(DEFAULT.interpolation(), value);
