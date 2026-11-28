@@ -15,7 +15,6 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.world.level.biome.Biome;
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 
 public final class BiomeMap {
     public static final Codec<BiomeMap> DIRECT_CODEC = RecordCodecBuilder.create(
@@ -54,7 +53,7 @@ public final class BiomeMap {
     public Holder<Biome> getBiome(
             int quartX,
             int quartZ,
-            ImageLoader<ColorImageData> loader,
+            ImageLoader loader,
             ImageTransform baseTransform,
             Holder<Biome> defaultBiome
     ) {

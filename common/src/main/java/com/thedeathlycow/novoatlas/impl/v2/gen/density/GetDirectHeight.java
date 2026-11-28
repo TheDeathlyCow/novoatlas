@@ -5,7 +5,6 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
-import com.thedeathlycow.novoatlas.impl.v2.image.data.GrayscaleImageData;
 import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import net.minecraft.core.Holder;
@@ -17,6 +16,7 @@ import org.jspecify.annotations.NonNull;
 
 public record GetDirectHeight(
         Holder<HeightMap> heightMap,
+        Holder<ImageLoader> heightMapLoader,
         ImageTransform transform,
         int lowerBound,
         int upperBound
@@ -26,14 +26,16 @@ public record GetDirectHeight(
                     HeightMap.CODEC
                             .fieldOf("height_map")
                             .forGetter(i -> i.heightMap),
+                    ImageLoader.HEIGHT_MAP_CODEC
+                            .forGetter(i -> i.heightMapLoader),
                     ImageTransform.CODEC
                             .optionalFieldOf("transform", ImageTransform.DEFAULT)
                             .forGetter(i -> i.transform),
                     Codec.intRange(DimensionType.MIN_Y * 2, DimensionType.MAX_Y * 2)
-                            .fieldOf("lower_bound")
+                            .optionalFieldOf("lower_bound", -64)
                             .forGetter(i -> i.lowerBound),
                     Codec.intRange(DimensionType.MIN_Y * 2, DimensionType.MAX_Y * 2)
-                            .fieldOf("upper_bound")
+                            .optionalFieldOf("upper_bound", 320)
                             .forGetter(i -> i.upperBound)
             ).apply(instance, GetDirectHeight::new)
     ).validate(df -> {
@@ -47,7 +49,7 @@ public record GetDirectHeight(
     @Override
     @NonNull
     public DensitySampler compileSampler(DensityFunction.CompileContext context) {
-        return new Sampler(this.heightMap.value(), this.transform, this.lowerBound, this.upperBound);
+        return new Sampler(this.heightMap.value(), this.heightMapLoader.value(), this.transform, this.lowerBound, this.upperBound);
     }
 
     @Override
@@ -73,16 +75,15 @@ public record GetDirectHeight(
         return CODEC;
     }
 
-    private record Sampler(HeightMap heightMap, ImageTransform transform, int minValue,
+    private record Sampler(HeightMap heightMap, ImageLoader heightMapLoader, ImageTransform transform, int minValue,
                            int maxValue) implements DensitySampler {
         @Override
         public void sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
             int index = 0;
-            ImageLoader<GrayscaleImageData> loader = LerpHeightMap.getLoader(context);
 
             for (int z = 0; z < volume.sizeZ(); z++) {
                 for (int x = 0; x < volume.sizeX(); x++) {
-                    final int elevation = this.heightMap.getHeightValue(volume.blockX(x), volume.blockZ(z), loader, this.transform);
+                    final int elevation = this.heightMap.getHeightValue(volume.blockX(x), volume.blockZ(z), this.heightMapLoader, this.transform);
                     final float density = Mth.clamp(elevation, this.minValue, this.maxValue);
 
                     for (int y = 0; y < volume.sizeY(); y++) {
@@ -95,8 +96,7 @@ public record GetDirectHeight(
 
         @Override
         public float sampleValue(SamplerContext context, int blockX, int blockY, int blockZ) {
-            ImageLoader<GrayscaleImageData> loader = LerpHeightMap.getLoader(context);
-            final int elevation = this.heightMap.getHeightValue(blockX, blockZ, loader, this.transform);
+            final int elevation = this.heightMap.getHeightValue(blockX, blockZ, this.heightMapLoader, this.transform);
             return Mth.clamp(elevation, this.minValue, this.maxValue);
         }
     }

@@ -15,22 +15,22 @@ public interface ImageSampler {
             .dispatchMap(ImageSampler::codec, Function.identity());
 
     /// Gets the pixel value in pixel space. Coordinates are already wrapped for you, no need to apply wrapping.
-    int getPixelValue(int pixelX, int pixelZ, ImageLoader<? extends ImageData> loader);
+    int getPixelValue(int pixelX, int pixelZ, ImageLoader loader);
 
     /// Gets the width of the data in pixels.
-    int width(ImageLoader<? extends ImageData> loader);
+    int width(ImageLoader loader);
 
     /// Gets the height of the data in pixels.
-    int height(ImageLoader<? extends ImageData> loader);
+    int height(ImageLoader loader);
 
     /// The data's type codec. You should register this to [NovoAtlasBuiltinRegistries#IMAGE_SAMPLER_TYPE]
     MapCodec<? extends ImageSampler> codec();
 
-    default int getTruncated(double pixelXR, double pixelZR, ImageTransform transform, ImageLoader<? extends ImageData> loader) {
+    default int getTruncated(double pixelXR, double pixelZR, ImageTransform transform, ImageLoader loader) {
         return this.getWrappedPixelValue(Mth.floor(pixelXR), Mth.floor(pixelZR), transform, loader);
     }
 
-    default int getWrappedPixelValue(int pixelX, int pixelZ, ImageTransform transform, ImageLoader<? extends ImageData> loader) {
+    default int getWrappedPixelValue(int pixelX, int pixelZ, ImageTransform transform, ImageLoader loader) {
         return transform.getImageWrapping().apply(
                 pixelX, pixelZ,
                 this.width(loader), this.height(loader),

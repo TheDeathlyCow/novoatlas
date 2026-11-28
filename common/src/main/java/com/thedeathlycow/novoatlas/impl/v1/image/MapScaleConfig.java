@@ -3,7 +3,7 @@ package com.thedeathlycow.novoatlas.impl.v1.image;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.thedeathlycow.novoatlas.impl.v1.image.interpolation.InterpolatorV1;
+import com.thedeathlycow.novoatlas.impl.v1.image.interpolation.Interpolator;
 import net.minecraft.util.ExtraCodecs;
 
 public record MapScaleConfig(
@@ -24,10 +24,10 @@ public record MapScaleConfig(
     );
 
     public record HorizontalConfig(
-            InterpolatorV1 interpolation,
+            Interpolator interpolation,
             float value
     ) {
-        public static final HorizontalConfig DEFAULT = new HorizontalConfig(InterpolatorV1.nearestNeighbour(), 1.0f);
+        public static final HorizontalConfig DEFAULT = new HorizontalConfig(Interpolator.nearestNeighbour(), 1.0f);
 
         public HorizontalConfig(float value) {
             this(DEFAULT.interpolation(), value);
@@ -35,7 +35,7 @@ public record MapScaleConfig(
 
         private static final Codec<HorizontalConfig> BASE_CODEC = RecordCodecBuilder.create(
                 instance -> instance.group(
-                        InterpolatorV1.BASE_CODEC
+                        Interpolator.BASE_CODEC
                                 .forGetter(HorizontalConfig::interpolation),
                         ExtraCodecs.POSITIVE_FLOAT
                                 .fieldOf("value")

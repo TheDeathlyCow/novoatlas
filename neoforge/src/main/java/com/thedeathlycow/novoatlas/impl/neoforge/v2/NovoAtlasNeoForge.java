@@ -11,6 +11,10 @@ import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bicubic;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bilinear;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Lanczos;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.NearestNeighbour;
+import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageDataProvider;
+import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
+import com.thedeathlycow.novoatlas.impl.v2.image.io.ResourceIndex;
+import com.thedeathlycow.novoatlas.impl.v2.image.sampler.SingleImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasBuiltinRegistries;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Registry;
@@ -51,9 +55,12 @@ public final class NovoAtlasNeoForge {
     }
 
     private static void registerResourceReloader(AddServerReloadListenersEvent event) {
+        event.addListener(NovoAtlasRegistries.GRAYSCALE_IMAGES.identifier(), ResourceIndex.GRAYSCALE_IMAGES);
+        event.addListener(NovoAtlasRegistries.COLOR_IMAGES.identifier(), ResourceIndex.COLOR_IMAGES);
     }
 
     private static void registerDatapackRegistries(DataPackRegistryEvent.NewRegistry event) {
+        event.dataPackRegistry(NovoAtlasRegistries.IMAGE_LOADER, ImageLoader.DIRECT_CODEC);
         event.dataPackRegistry(NovoAtlasRegistries.HEIGHT_MAP, HeightMap.DIRECT_CODEC);
         event.dataPackRegistry(NovoAtlasRegistries.BIOME_MAP, BiomeMap.DIRECT_CODEC);
         event.dataPackRegistry(NovoAtlasRegistries.COLOR_MAPPING, ColorMappingData.DIRECT_CODEC);
@@ -70,6 +77,15 @@ public final class NovoAtlasNeoForge {
             event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("lerp_heightmap"), () -> LerpHeightMap.CODEC);
             event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("get_direct_height"), () -> GetDirectHeight.CODEC);
             event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("get_direct_preliminary_height"), () -> GetDirectPreliminaryHeight.CODEC);
+        }
+
+        if (event.getRegistryKey() == NovoAtlasRegistries.IMAGE_DATA_PROVIDER_TYPE) {
+            event.register(NovoAtlasRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("grayscale_16_bit"), () -> ImageDataProvider.Grayscale16Bit.CODEC);
+            event.register(NovoAtlasRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("color_32_bit"), () -> ImageDataProvider.Color32Bit.CODEC);
+        }
+
+        if (event.getRegistryKey() == NovoAtlasRegistries.IMAGE_SAMPLER_TYPE) {
+            event.register(NovoAtlasRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("single_image"), () -> SingleImageSampler.CODEC);
         }
 
         if (event.getRegistryKey() == NovoAtlasRegistries.INTERPOLATOR_TYPE) {

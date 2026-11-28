@@ -8,6 +8,8 @@ import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingDat
 import com.thedeathlycow.novoatlas.impl.v2.image.data.ColorImageData;
 import com.thedeathlycow.novoatlas.impl.v2.image.data.GrayscaleImageData;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Interpolator;
+import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageDataProvider;
+import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
@@ -21,11 +23,15 @@ public final class NovoAtlasRegistries {
 
     public static final ResourceKey<Registry<BiomeMap>> BIOME_MAP = ResourceKey.createRegistryKey(NovoAtlas.id("maps/biome_map"));
 
+    public static final ResourceKey<Registry<ColorMappingData>> COLOR_MAPPING = ResourceKey.createRegistryKey(NovoAtlas.id("color_mapping"));
+
+    public static final ResourceKey<Registry<ImageLoader>> IMAGE_LOADER = ResourceKey.createRegistryKey(NovoAtlas.id("image_loader"));
+
+    public static final ResourceKey<Registry<MapCodec<? extends ImageDataProvider<?>>>> IMAGE_DATA_PROVIDER_TYPE = ResourceKey.createRegistryKey(NovoAtlas.id("image_data_provider_type"));
+
     public static final ResourceKey<Registry<MapCodec<? extends ImageSampler>>> IMAGE_SAMPLER_TYPE = ResourceKey.createRegistryKey(NovoAtlas.id("image_sampler_type"));
 
     public static final ResourceKey<Registry<MapCodec<? extends Interpolator>>> INTERPOLATOR_TYPE = ResourceKey.createRegistryKey(NovoAtlas.id("interpolator_type"));
-
-    public static final ResourceKey<Registry<ColorMappingData>> COLOR_MAPPING = ResourceKey.createRegistryKey(NovoAtlas.id("color_mapping"));
 
     private NovoAtlasRegistries() {
     }
