@@ -29,7 +29,7 @@ public interface Interpolator {
         int getWrappedPixelValue(int pixelX, int pixelZ);
     }
 
-    static Context context(ImageSampler sampler, ImageTransform transform, ImageLoader<? extends ImageData> loader) {
+    static Context context(ImageSampler sampler, ImageTransform transform, ImageLoader loader) {
         return new ContextImpl(sampler, transform, loader);
     }
 

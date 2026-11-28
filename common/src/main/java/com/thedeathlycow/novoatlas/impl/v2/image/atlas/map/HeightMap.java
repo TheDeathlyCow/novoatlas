@@ -33,7 +33,7 @@ public final class HeightMap {
         this.data = data;
     }
 
-    public int getHeightValue(int coordX, int coordZ, ImageLoader<GrayscaleImageData> loader, ImageTransform baseTransform) {
+    public int getHeightValue(int coordX, int coordZ, ImageLoader loader, ImageTransform baseTransform) {
         ImageTransform mergedTransform = this.transform.merge(baseTransform);
 
         double xR = CoordinateSpace.coordToIndexWithAlpha(

@@ -25,11 +25,11 @@ import java.util.Map;
 
 public final class MapImageRegistry<T extends MapImage> extends SimplePreparableReloadListener<Map<ResourceKey<T>, T>> {
     public static final MapImageRegistry<HeightMapImage> HEIGHTMAP = new MapImageRegistry<>(
-            NovoAtlasRegistriesV1.HEIGHTMAP,
+            NovoAtlasRegistries.HEIGHTMAP,
             HeightMapImage::fromBufferedImage
     );
     public static final MapImageRegistry<BiomeMapImage> BIOME_MAP = new MapImageRegistry<>(
-            NovoAtlasRegistriesV1.BIOME_MAP,
+            NovoAtlasRegistries.BIOME_MAP,
             BiomeMapImage::fromBufferedImage
     );
 
