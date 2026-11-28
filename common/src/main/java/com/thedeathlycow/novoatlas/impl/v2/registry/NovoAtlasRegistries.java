@@ -21,6 +21,8 @@ public final class NovoAtlasRegistries {
 
     public static final ResourceKey<Registry<HeightMap>> HEIGHT_MAP = ResourceKey.createRegistryKey(NovoAtlas.id("maps/height_map"));
 
+    public static final ResourceKey<Registry<HeightMap>> NOISE_MAP = ResourceKey.createRegistryKey(NovoAtlas.id("maps/noise_map"));
+
     public static final ResourceKey<Registry<BiomeMap>> BIOME_MAP = ResourceKey.createRegistryKey(NovoAtlas.id("maps/biome_map"));
 
     public static final ResourceKey<Registry<ColorMappingData>> COLOR_MAPPING = ResourceKey.createRegistryKey(NovoAtlas.id("color_mapping"));
