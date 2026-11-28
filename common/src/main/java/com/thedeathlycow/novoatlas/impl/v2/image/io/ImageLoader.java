@@ -48,7 +48,7 @@ public final class ImageLoader {
 
     public static MapCodec<Holder<ImageLoader>> codecWithFallback(String fieldName, ResourceKey<ImageLoader> fallbackKey) {
         return RecordCodecBuilder.mapCodec(instance -> instance.group(
-                CODEC.optionalFieldOf(fieldName).forGetter(Optional::of),
+                CODEC.optionalFieldOf(fieldName).forGetter(i -> i.is(fallbackKey) ? Optional.empty() : Optional.of(i)),
                 RegistryOps.retrieveElement(fallbackKey)
         ).apply(instance, Optional::orElse));
     }
