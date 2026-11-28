@@ -29,11 +29,9 @@ public final class Atlas {
                     BiomeMapLayer.CODEC.listOf()
                             .fieldOf("cave_biomes")
                             .forGetter(i -> i.caveBiomes),
-                    ImageLoader.CODEC
-                            .fieldOf("height_map_loader")
+                    ImageLoader.HEIGHT_MAP_CODEC
                             .forGetter(i -> i.heightMapLoader),
-                    ImageLoader.CODEC
-                            .fieldOf("biome_map_loader")
+                    ImageLoader.BIOME_MAP_CODEC
                             .forGetter(i -> i.biomeMapLoader)
             ).apply(instance, Atlas::new)
     );
