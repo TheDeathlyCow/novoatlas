@@ -29,7 +29,8 @@ import java.util.Optional;
 @Mixin(MinecraftServer.class)
 public class MinecraftServerMixin implements NovoAtlasMinecraftServer {
     @Unique
-    private ImageLoader<GrayscaleImageData> novoatlas_grayscaleLoader;
+    private ImageLoader novoatlas_grayscaleLoader;
 
     @Unique
-    private ImageLoader<ColorImageData> novoatlas_colorLoader;
+    private ImageLoader novoatlas_colorLoader;
+}
