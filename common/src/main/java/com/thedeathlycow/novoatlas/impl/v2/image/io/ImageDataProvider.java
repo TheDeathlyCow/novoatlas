@@ -26,8 +26,17 @@ public sealed interface ImageDataProvider<I extends ImageData> permits ImageData
 
     @NonNull MapCodec<? extends ImageDataProvider<I>> codec();
 
+    static Grayscale16Bit grayScale16bit() {
+        return Grayscale16Bit.INSTANCE;
+    }
+
+    static Color32Bit color32bit() {
+        return Color32Bit.INSTANCE;
+    }
+
     final class Grayscale16Bit implements ImageDataProvider<GrayscaleImageData> {
-        public static final MapCodec<Grayscale16Bit> CODEC = MapCodec.unit(new Grayscale16Bit());
+        private static final Grayscale16Bit INSTANCE = new Grayscale16Bit();
+        public static final MapCodec<Grayscale16Bit> CODEC = MapCodec.unit(INSTANCE);
 
         private Grayscale16Bit() {
         }
@@ -49,7 +58,8 @@ public sealed interface ImageDataProvider<I extends ImageData> permits ImageData
     }
 
     final class Color32Bit implements ImageDataProvider<ColorImageData> {
-        public static final MapCodec<Color32Bit> CODEC = MapCodec.unit(new Color32Bit());
+        private static final Color32Bit INSTANCE = new Color32Bit();
+        public static final MapCodec<Color32Bit> CODEC = MapCodec.unit(INSTANCE);
 
         private Color32Bit() {
         }
