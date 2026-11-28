@@ -43,7 +43,7 @@ public record BiomeMapLayer(
     public Holder<Biome> getBiome(
             int quartX,
             int quartZ,
-            ImageLoader<ColorImageData> loader,
+            ImageLoader loader,
             ImageTransform baseTransform,
             Holder<Biome> defaultBiome
     ) {
