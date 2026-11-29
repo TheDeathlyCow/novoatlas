@@ -1,7 +1,6 @@
 package com.thedeathlycow.novoatlas.impl.v2.image.io;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.data.ImageData;
@@ -9,8 +8,6 @@ import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.Util;
 
@@ -18,7 +15,6 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Optional;
 import java.util.concurrent.*;
 
 public final class ImageLoader {
@@ -31,8 +27,6 @@ public final class ImageLoader {
     );
 
     public static final Codec<Holder<ImageLoader>> CODEC = RegistryCodecs.holder(NovoAtlasRegistries.IMAGE_LOADER, DIRECT_CODEC, false);
-    public static final MapCodec<Holder<ImageLoader>> HEIGHT_MAP_CODEC = codecWithFallback("height_map_loader", ImageLoaders.GRAYSCALE);
-    public static final MapCodec<Holder<ImageLoader>> BIOME_MAP_CODEC = codecWithFallback("biome_map_loader", ImageLoaders.COLOR);
 
     private final ConcurrentMap<Identifier, CompletableFuture<ImageData>> registry = new ConcurrentHashMap<>();
     private final Executor executor = Util.backgroundExecutor();
@@ -40,13 +34,6 @@ public final class ImageLoader {
 
     public ImageLoader(ImageDataProvider<?> dataProvider) {
         this.dataProvider = dataProvider;
-    }
-
-    public static MapCodec<Holder<ImageLoader>> codecWithFallback(String fieldName, ResourceKey<ImageLoader> fallbackKey) {
-        return RecordCodecBuilder.mapCodec(instance -> instance.group(
-                CODEC.optionalFieldOf(fieldName).forGetter(i -> i.is(fallbackKey) ? Optional.empty() : Optional.of(i)),
-                RegistryOps.retrieveElement(fallbackKey)
-        ).apply(instance, Optional::orElse));
     }
 
     public CompletableFuture<ImageData> get(Identifier id) {
