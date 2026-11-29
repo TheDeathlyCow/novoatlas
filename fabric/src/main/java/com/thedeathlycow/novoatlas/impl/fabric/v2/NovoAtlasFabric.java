@@ -1,9 +1,11 @@
 package com.thedeathlycow.novoatlas.impl.fabric.v2;
 
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
+import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.SimpleAtlasChunkGenerator;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectPreliminaryHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
@@ -37,6 +39,9 @@ public class NovoAtlasFabric implements ModInitializer {
         DynamicRegistries.register(NovoAtlasRegistries.HEIGHT_MAP, HeightMap.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.BIOME_MAP, BiomeMap.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.COLOR_MAPPING, ColorMappingData.DIRECT_CODEC);
+        DynamicRegistries.register(NovoAtlasRegistries.ATLAS, Atlas.DIRECT_CODEC);
+
+        Registry.register(BuiltInRegistries.CHUNK_GENERATOR, NovoAtlas.id("simple_atlas"), SimpleAtlasChunkGenerator.CODEC);
 
         Registry.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("grayscale_16_bit"), ImageDataProvider.Grayscale16Bit.CODEC);
         Registry.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("color_32_bit"), ImageDataProvider.Color32Bit.CODEC);
