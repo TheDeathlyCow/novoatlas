@@ -1,4 +1,22 @@
 classTweaker  v1  official
 
+# chunk
 extendable class net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
 extendable method net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator generateCarvers (Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Lnet/minecraft/server/level/WorldGenRegion;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;)V
+
+# noise
+extendable class net/minecraft/world/level/levelgen/synth/NormalNoise
+accessible method net/minecraft/world/level/levelgen/synth/NormalNoise <init> (Lnet/minecraft/world/level/levelgen/synth/NormalNoise$Parameters;)V
+accessible field net/minecraft/world/level/levelgen/synth/NormalNoise parameters Lnet/minecraft/world/level/levelgen/synth/NormalNoise$Parameters;
+
+accessible class net/minecraft/world/level/levelgen/synth/NormalNoise$Parameters
+accessible class net/minecraft/world/level/levelgen/synth/NormalNoise$OctaveInfo
+accessible field net/minecraft/world/level/levelgen/synth/NormalNoise octaves Ljava/util/List;
+accessible field net/minecraft/world/level/levelgen/synth/NormalNoise normalizationFactor D
+
+accessible method net/minecraft/world/level/levelgen/synth/NoiseStack <init> ([Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;)V
+accessible method net/minecraft/world/level/levelgen/synth/NoiseStack$Builder <init> ()V
+accessible field net/minecraft/world/level/levelgen/synth/NoiseStack layers [Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;
+accessible class net/minecraft/world/level/levelgen/synth/NoiseStack$Perlin
+accessible class net/minecraft/world/level/levelgen/synth/NoiseStack$SmearedPerlin
+accessible class net/minecraft/world/level/levelgen/synth/NoiseStack$Layer

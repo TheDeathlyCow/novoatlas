@@ -15,6 +15,13 @@ public abstract class AtlasMap<T> {
         this.data = sampler;
     }
 
+    public boolean isInsideBounds(int blockX, int blockZ) {
+        if (this.widthX == -1) throw new IllegalStateException("Uninitialized map!");
+        return
+                blockX >= this.getMinBlockX() && blockX <= this.getMaxBlockX()
+                        && blockZ >= this.getMinBlockZ() && blockZ <= this.getMaxBlockZ();
+    }
+
     public void getBounds(ImageLoader loader) {
         this.widthX = (int) (this.transform.scaling().horizontalScale().value() * this.data.width(loader));
         this.widthZ = (int) (this.transform.scaling().horizontalScale().value() * this.data.height(loader));
