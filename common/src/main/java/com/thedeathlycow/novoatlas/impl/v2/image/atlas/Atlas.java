@@ -12,6 +12,7 @@ import net.minecraft.world.level.biome.BiomeResolver;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Optional;
 
 public final class Atlas {
     public static final Codec<Atlas> DIRECT_CODEC = RecordCodecBuilder.create(
@@ -22,6 +23,9 @@ public final class Atlas {
                     HeightMap.CODEC
                             .fieldOf("height_map")
                             .forGetter(i -> i.heightMap),
+                    HeightMap.CODEC
+                            .optionalFieldOf("fluid_height_map")
+                            .forGetter(i -> i.fluidHeightMap),
                     BiomeMap.CODEC
                             .fieldOf("surface_biome_map")
                             .forGetter(i -> i.surfaceBiomeMap),
@@ -33,12 +37,14 @@ public final class Atlas {
 
     private final ImageTransform transform;
     private final Holder<HeightMap> heightMap;
+    private final Optional<Holder<HeightMap>> fluidHeightMap;
     private final Holder<BiomeMap> surfaceBiomeMap;
     private final List<BiomeMapLayer> caveBiomes;
 
-    public Atlas(ImageTransform transform, Holder<HeightMap> heightMap, Holder<BiomeMap> surfaceBiomeMap, List<BiomeMapLayer> caveBiomes) {
+    public Atlas(ImageTransform transform, Holder<HeightMap> heightMap, Optional<Holder<HeightMap>> fluidHeightMap, Holder<BiomeMap> surfaceBiomeMap, List<BiomeMapLayer> caveBiomes) {
         this.transform = transform;
         this.heightMap = heightMap;
+        this.fluidHeightMap = fluidHeightMap;
         this.surfaceBiomeMap = surfaceBiomeMap;
         this.caveBiomes = caveBiomes;
     }
