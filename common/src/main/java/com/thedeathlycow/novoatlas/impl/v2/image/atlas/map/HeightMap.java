@@ -3,7 +3,6 @@ package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Interpolator;
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import com.thedeathlycow.novoatlas.impl.v2.math.CoordinateSpace;
@@ -32,23 +31,23 @@ public final class HeightMap {
         this.data = data;
     }
 
-    public int getHeightValue(int coordX, int coordZ, ImageLoader loader, ImageTransform baseTransform) {
+    public int getHeightValue(int coordX, int coordZ, ImageTransform baseTransform) {
         ImageTransform mergedTransform = this.transform.merge(baseTransform);
 
         double xR = CoordinateSpace.coordToIndexWithAlpha(
                 coordX,
                 mergedTransform.getHorizontalScaleValue(),
                 mergedTransform.getRelativeOffsetZ(),
-                this.data.width(loader)
+                this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(
                 coordZ,
                 mergedTransform.getHorizontalScaleValue(),
                 mergedTransform.getRelativeOffsetZ(),
-                this.data.height(loader)
+                this.data.height()
         );
 
-        double height = transform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform, loader));
+        double height = transform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform));
 
         return (int) Math.round(mergedTransform.getVerticalScaleValue() * height + mergedTransform.getStartingY());
     }

@@ -2,8 +2,6 @@ package com.thedeathlycow.novoatlas.impl.v2.image.interpolation;
 
 import com.google.common.base.Preconditions;
 import com.mojang.serialization.MapCodec;
-import com.thedeathlycow.novoatlas.impl.v2.image.data.ImageData;
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasBuiltinRegistries;
@@ -29,8 +27,8 @@ public interface Interpolator {
         int getWrappedPixelValue(int pixelX, int pixelZ);
     }
 
-    static Context context(ImageSampler sampler, ImageTransform transform, ImageLoader loader) {
-        return new ContextImpl(sampler, transform, loader);
+    static Context context(ImageSampler sampler, ImageTransform transform) {
+        return new ContextImpl(sampler, transform);
     }
 
     double sample(double pixelX, double pixelZ, Context ctx);

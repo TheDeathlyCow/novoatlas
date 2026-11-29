@@ -5,7 +5,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.BiomeMapLayer;
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
@@ -28,11 +27,7 @@ public final class Atlas {
                             .forGetter(i -> i.surfaceBiomeMap),
                     BiomeMapLayer.CODEC.listOf()
                             .fieldOf("cave_biomes")
-                            .forGetter(i -> i.caveBiomes),
-                    ImageLoader.HEIGHT_MAP_CODEC
-                            .forGetter(i -> i.heightMapLoader),
-                    ImageLoader.BIOME_MAP_CODEC
-                            .forGetter(i -> i.biomeMapLoader)
+                            .forGetter(i -> i.caveBiomes)
             ).apply(instance, Atlas::new)
     );
 
@@ -40,16 +35,12 @@ public final class Atlas {
     private final Holder<HeightMap> heightMap;
     private final Holder<BiomeMap> surfaceBiomeMap;
     private final List<BiomeMapLayer> caveBiomes;
-    private final Holder<ImageLoader> heightMapLoader;
-    private final Holder<ImageLoader> biomeMapLoader;
 
-    public Atlas(ImageTransform transform, Holder<HeightMap> heightMap, Holder<BiomeMap> surfaceBiomeMap, List<BiomeMapLayer> caveBiomes, Holder<ImageLoader> heightMapLoader, Holder<ImageLoader> biomeMapLoader) {
+    public Atlas(ImageTransform transform, Holder<HeightMap> heightMap, Holder<BiomeMap> surfaceBiomeMap, List<BiomeMapLayer> caveBiomes) {
         this.transform = transform;
         this.heightMap = heightMap;
         this.surfaceBiomeMap = surfaceBiomeMap;
         this.caveBiomes = caveBiomes;
-        this.heightMapLoader = heightMapLoader;
-        this.biomeMapLoader = biomeMapLoader;
     }
 
     public BiomeResolver createBiomeResolver(Holder<Biome> defaultBiome) {
@@ -66,7 +57,7 @@ public final class Atlas {
 
         for (BiomeMapLayer layer : this.caveBiomes) {
             if (layer.isInLayer(quartY)) {
-                return layer.getBiome(quartX, quartZ, this.biomeMapLoader.value(), this.transform, surfaceBiome);
+                return layer.getBiome(quartX, quartZ, this.transform, surfaceBiome);
             }
         }
 
@@ -75,6 +66,6 @@ public final class Atlas {
 
     @NotNull
     private Holder<Biome> getSurfaceBiome(int quartX, int quartZ, Holder<Biome> defaultBiome) {
-        return this.surfaceBiomeMap.value().getBiome(quartX, quartZ, this.biomeMapLoader.value(), this.transform, defaultBiome);
+        return this.surfaceBiomeMap.value().getBiome(quartX, quartZ, this.transform, defaultBiome);
     }
 }
