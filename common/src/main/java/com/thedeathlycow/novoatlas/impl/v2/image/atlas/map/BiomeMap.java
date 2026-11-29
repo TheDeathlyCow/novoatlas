@@ -2,6 +2,7 @@ package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.thedeathlycow.novoatlas.impl.v1.image.biome.BiomeColorEntry;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.BoundColorMapping;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
@@ -13,6 +14,8 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.world.level.biome.Biome;
 import org.jspecify.annotations.NonNull;
+
+import java.util.stream.Stream;
 
 public final class BiomeMap {
     public static final Codec<BiomeMap> DIRECT_CODEC = RecordCodecBuilder.create(
@@ -72,5 +75,9 @@ public final class BiomeMap {
         int color = this.data.getTruncated(xR, zR, this.transform);
 
         return this.mapping.getBiome(color, strict, defaultBiome);
+    }
+
+    public Stream<Holder<Biome>> collectPossibleBiomes() {
+        return this.mapping.collectPossibleBiomes();
     }
 }

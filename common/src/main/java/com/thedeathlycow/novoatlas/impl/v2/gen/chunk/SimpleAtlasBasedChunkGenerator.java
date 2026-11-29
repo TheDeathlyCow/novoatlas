@@ -12,8 +12,8 @@ import net.minecraft.world.level.levelgen.NoiseSettings;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import org.jspecify.annotations.NonNull;
 
-public class SimpleAtlasChunkGenerator extends AtlasBasedChunkGenerator {
-    public static final MapCodec<SimpleAtlasChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(
+public class SimpleAtlasBasedChunkGenerator extends AtlasBasedChunkGenerator {
+    public static final MapCodec<SimpleAtlasBasedChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
                             BiomeSource.CODEC
                                     .fieldOf("biome_source")
@@ -31,10 +31,10 @@ public class SimpleAtlasChunkGenerator extends AtlasBasedChunkGenerator {
                                     .optionalFieldOf("enable_carvers", true)
                                     .forGetter(i -> i.enableCarvers)
                     )
-                    .apply(instance, SimpleAtlasChunkGenerator::new)
+                    .apply(instance, SimpleAtlasBasedChunkGenerator::new)
     );
 
-    public SimpleAtlasChunkGenerator(
+    public SimpleAtlasBasedChunkGenerator(
             final BiomeSource biomeSource,
             final Holder<NoiseGeneratorSettings> baseGeneratorSettings,
             final Holder<Atlas> atlas,
@@ -67,7 +67,7 @@ public class SimpleAtlasChunkGenerator extends AtlasBasedChunkGenerator {
 
     @Override
     @NonNull
-    protected MapCodec<SimpleAtlasChunkGenerator> codec() {
+    protected MapCodec<SimpleAtlasBasedChunkGenerator> codec() {
         return CODEC;
     }
 }
