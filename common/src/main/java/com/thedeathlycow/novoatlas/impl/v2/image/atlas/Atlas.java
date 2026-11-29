@@ -2,7 +2,6 @@ package com.thedeathlycow.novoatlas.impl.v2.image.atlas;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.thedeathlycow.novoatlas.impl.v1.image.HeightMapImage;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.BiomeMapLayer;
@@ -14,6 +13,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -34,7 +34,7 @@ public final class Atlas {
                             .fieldOf("surface_biome_map")
                             .forGetter(i -> i.surfaceBiomeMap),
                     BiomeMapLayer.CODEC.listOf()
-                            .fieldOf("cave_biomes")
+                            .optionalFieldOf("cave_biomes", Collections.emptyList())
                             .forGetter(i -> i.caveBiomes)
             ).apply(instance, Atlas::new)
     );
