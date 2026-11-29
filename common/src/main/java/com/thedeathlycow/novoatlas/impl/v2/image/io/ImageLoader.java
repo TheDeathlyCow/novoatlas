@@ -32,6 +32,7 @@ public final class ImageLoader {
 
     public static final Codec<Holder<ImageLoader>> CODEC = RegistryCodecs.holder(NovoAtlasRegistries.IMAGE_LOADER, DIRECT_CODEC, false);
     public static final MapCodec<Holder<ImageLoader>> HEIGHT_MAP_CODEC = codecWithFallback("height_map_loader", ImageLoaders.GRAYSCALE);
+    public static final MapCodec<Holder<ImageLoader>> NOISE_MAP_CODEC = codecWithFallback("noise_map_loader", ImageLoaders.GRAYSCALE);
     public static final MapCodec<Holder<ImageLoader>> BIOME_MAP_CODEC = codecWithFallback("biome_map_loader", ImageLoaders.COLOR);
 
     private final ConcurrentMap<Identifier, CompletableFuture<ImageData>> registry = new ConcurrentHashMap<>();
