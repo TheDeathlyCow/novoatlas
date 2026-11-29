@@ -22,6 +22,7 @@ public abstract class AtlasMap<T> {
     }
 
     public boolean isInsideBounds(int blockX, int blockZ) {
+        if (this.widthX == -1) throw new IllegalStateException("Uninitialized map!");
         return
                 blockX >= this.getMinBlockX() && blockX <= this.getMaxBlockX()
              && blockZ >= this.getMinBlockZ() && blockZ <= this.getMaxBlockZ();
