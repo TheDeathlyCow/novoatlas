@@ -2,11 +2,14 @@ package com.thedeathlycow.novoatlas.impl.v2.image.atlas;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.thedeathlycow.novoatlas.impl.v1.image.HeightMapImage;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.BiomeMapLayer;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
+import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
 import org.jetbrains.annotations.NotNull;
@@ -35,6 +38,8 @@ public final class Atlas {
             ).apply(instance, Atlas::new)
     );
 
+    public static final Codec<Holder<Atlas>> CODEC = RegistryCodecs.holder(NovoAtlasRegistries.ATLAS, DIRECT_CODEC, false);
+
     private final ImageTransform transform;
     private final Holder<HeightMap> heightMap;
     private final Optional<Holder<HeightMap>> fluidHeightMap;
@@ -49,12 +54,28 @@ public final class Atlas {
         this.caveBiomes = caveBiomes;
     }
 
+    public int sampleFluidHeight(int x, int z, int seaLevel) {
+        if (this.fluidHeightMap.isPresent()) {
+            return this.fluidHeightMap.orElseThrow().value().getHeightValue(x, z, this.transform);
+        } else {
+            return seaLevel;
+        }
+    }
+
     public BiomeResolver createBiomeResolver(Holder<Biome> defaultBiome) {
         if (this.caveBiomes.isEmpty()) {
             return (quartX, _, quartZ) -> this.getSurfaceBiome(quartX, quartZ, defaultBiome);
         } else {
             return (quartX, quartY, quartZ) -> this.getBiomeWithCaves(quartX, quartY, quartZ, defaultBiome);
         }
+    }
+
+    public Holder<HeightMap> heightMap() {
+        return heightMap;
+    }
+
+    public ImageTransform transform() {
+        return transform;
     }
 
     @NotNull

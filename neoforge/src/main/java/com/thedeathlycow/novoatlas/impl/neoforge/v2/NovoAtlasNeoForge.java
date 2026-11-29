@@ -1,9 +1,11 @@
 package com.thedeathlycow.novoatlas.impl.neoforge.v2;
 
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
+import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.SimpleAtlasChunkGenerator;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectPreliminaryHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
@@ -64,10 +66,12 @@ public final class NovoAtlasNeoForge {
         event.dataPackRegistry(NovoAtlasRegistries.HEIGHT_MAP, HeightMap.DIRECT_CODEC);
         event.dataPackRegistry(NovoAtlasRegistries.BIOME_MAP, BiomeMap.DIRECT_CODEC);
         event.dataPackRegistry(NovoAtlasRegistries.COLOR_MAPPING, ColorMappingData.DIRECT_CODEC);
+        event.dataPackRegistry(NovoAtlasRegistries.ATLAS, Atlas.DIRECT_CODEC);
     }
 
     private static void register(RegisterEvent event) {
         if (event.getRegistryKey() == Registries.CHUNK_GENERATOR) {
+            event.register(Registries.CHUNK_GENERATOR, NovoAtlas.id("simple_atlas"), () -> SimpleAtlasChunkGenerator.CODEC);
         }
 
         if (event.getRegistryKey() == Registries.BIOME_SOURCE) {

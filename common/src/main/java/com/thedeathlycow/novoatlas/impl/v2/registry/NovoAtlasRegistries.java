@@ -2,6 +2,7 @@ package com.thedeathlycow.novoatlas.impl.v2.registry;
 
 import com.mojang.serialization.MapCodec;
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
@@ -26,6 +27,8 @@ public final class NovoAtlasRegistries {
     public static final ResourceKey<Registry<ColorMappingData>> COLOR_MAPPING = ResourceKey.createRegistryKey(NovoAtlas.id("color_mapping"));
 
     public static final ResourceKey<Registry<ImageLoader>> IMAGE_LOADER = ResourceKey.createRegistryKey(NovoAtlas.id("image_loader"));
+
+    public static final ResourceKey<Registry<Atlas>> ATLAS = ResourceKey.createRegistryKey(NovoAtlas.id("atlas"));
 
     public static final ResourceKey<Registry<MapCodec<? extends ImageDataProvider<?>>>> IMAGE_DATA_PROVIDER_TYPE = ResourceKey.createRegistryKey(NovoAtlas.id("image_data_provider_type"));
 
