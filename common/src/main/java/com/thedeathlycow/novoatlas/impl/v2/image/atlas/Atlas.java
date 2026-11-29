@@ -16,6 +16,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public final class Atlas {
     public static final Codec<Atlas> DIRECT_CODEC = RecordCodecBuilder.create(
@@ -76,6 +77,19 @@ public final class Atlas {
 
     public ImageTransform transform() {
         return transform;
+    }
+
+    public Stream<Holder<Biome>> collectPossibleBiomes() {
+        Stream<Holder<Biome>> baseBiomes = this.surfaceBiomeMap.value().collectPossibleBiomes();
+
+        if (!this.caveBiomes.isEmpty()) {
+            baseBiomes = Stream.concat(
+                    baseBiomes,
+                    this.caveBiomes.stream().flatMap(BiomeMapLayer::collectPossibleBiomes)
+            );
+        }
+
+        return baseBiomes;
     }
 
     @NotNull

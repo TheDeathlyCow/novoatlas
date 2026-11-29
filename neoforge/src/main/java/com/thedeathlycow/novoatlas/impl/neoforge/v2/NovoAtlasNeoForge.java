@@ -1,7 +1,8 @@
 package com.thedeathlycow.novoatlas.impl.neoforge.v2;
 
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
-import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.SimpleAtlasChunkGenerator;
+import com.thedeathlycow.novoatlas.impl.v2.gen.biome.SimpleAtlasBasedBiomeSource;
+import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.SimpleAtlasBasedChunkGenerator;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectPreliminaryHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
@@ -71,10 +72,11 @@ public final class NovoAtlasNeoForge {
 
     private static void register(RegisterEvent event) {
         if (event.getRegistryKey() == Registries.CHUNK_GENERATOR) {
-            event.register(Registries.CHUNK_GENERATOR, NovoAtlas.id("simple_atlas"), () -> SimpleAtlasChunkGenerator.CODEC);
+            event.register(Registries.CHUNK_GENERATOR, NovoAtlas.id("simple_atlas"), () -> SimpleAtlasBasedChunkGenerator.CODEC);
         }
 
         if (event.getRegistryKey() == Registries.BIOME_SOURCE) {
+            event.register(Registries.BIOME_SOURCE, NovoAtlas.id("simple_atlas"), () -> SimpleAtlasBasedBiomeSource.CODEC);
         }
 
         if (event.getRegistryKey() == Registries.DENSITY_FUNCTION_TYPE) {

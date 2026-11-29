@@ -13,6 +13,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.function.IntPredicate;
+import java.util.stream.Stream;
 
 public record BiomeMapLayer(
         Range yRange,
@@ -35,6 +36,10 @@ public record BiomeMapLayer(
 
     public boolean isInLayer(int quartY) {
         return this.isInLayer(QuartPos.toBlock(quartY));
+    }
+
+    public Stream<Holder<Biome>> collectPossibleBiomes() {
+        return this.biomes().value().collectPossibleBiomes();
     }
 
     @NonNull

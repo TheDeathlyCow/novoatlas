@@ -12,6 +12,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public final class BoundColorMapping {
     private final Int2ObjectMap<Optional<Holder<Biome>>> cache;
@@ -37,6 +38,10 @@ public final class BoundColorMapping {
             int color = ColorHelper.toRGB(entry.getKey());
             cache.put(color, entry.getValue());
         }
+    }
+
+    public Stream<Holder<Biome>> collectPossibleBiomes() {
+        return this.cache.values().stream().filter(Optional::isPresent).map(Optional::get);
     }
 
     @NonNull
