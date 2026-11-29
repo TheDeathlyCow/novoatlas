@@ -1,7 +1,6 @@
 package com.thedeathlycow.novoatlas.impl.v2.gen.noise;
 
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.NoiseMap;
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import net.minecraft.world.level.levelgen.densityfunction.DensityBuffer;
 import net.minecraft.world.level.levelgen.densityfunction.DensityVolume;
@@ -26,7 +25,7 @@ public class NoiseStackWithMap extends NoiseStack {
 
     @Override
     public float get(final double x, final double y, final double z) {
-        if (map.isInsideBounds((int) x, (int) z)) {
+        if (map.isBlockInsideImage((int) x, (int) z)) {
             return map.getValue((int) x, (int) z, this.transform);
         }
         float value = 0.0F;

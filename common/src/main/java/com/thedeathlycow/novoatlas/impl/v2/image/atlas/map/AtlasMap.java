@@ -1,9 +1,9 @@
 package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map;
 
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
-import net.minecraft.server.MinecraftServer;
+import com.thedeathlycow.novoatlas.impl.v2.image.transform.Offset;
+import com.thedeathlycow.novoatlas.impl.v2.math.CoordinateSpace;
 
 public abstract class AtlasMap<T> {
     protected final ImageTransform transform;
@@ -21,11 +21,13 @@ public abstract class AtlasMap<T> {
         this.maxBlockZ = this.minBlockZ + this.widthZ;
     }
 
-    public boolean isInsideBounds(int blockX, int blockZ) {
-        if (this.widthX == -1) throw new IllegalStateException("Uninitialized map!");
-        return
-                blockX >= this.getMinBlockX() && blockX <= this.getMaxBlockX()
-             && blockZ >= this.getMinBlockZ() && blockZ <= this.getMaxBlockZ();
+    public boolean isBlockInsideImage(int blockX, int blockZ) {
+        double horizontalScale = this.transform.getHorizontalScaleValue();
+        Offset centerOffset = this.transform.offset();
+        double xR = CoordinateSpace.coordToIndexWithAlpha(blockX, horizontalScale, centerOffset.relativeX(), this.widthX);
+        double zR = CoordinateSpace.coordToIndexWithAlpha(blockZ, horizontalScale, centerOffset.relativeZ(), this.widthZ);
+
+        return xR >= 0 && xR <= this.widthX && zR >= 0 && zR <= this.widthZ;
     }
 
     public int getMinBlockX() { return this.minBlockX; }
