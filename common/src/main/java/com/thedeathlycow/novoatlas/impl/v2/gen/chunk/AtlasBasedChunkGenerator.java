@@ -2,9 +2,6 @@ package com.thedeathlycow.novoatlas.impl.v2.gen.chunk;
 
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.MapCodec;
-import com.thedeathlycow.novoatlas.impl.v1.gen.density.GetPreliminaryHeightFromMapDensityFunction;
-import com.thedeathlycow.novoatlas.impl.v1.gen.density.HeightmapDensityFunction;
-import com.thedeathlycow.novoatlas.impl.v1.image.MapInfo;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectPreliminaryHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
@@ -28,7 +25,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Optional;
 
 public abstract class AtlasBasedChunkGenerator extends NoiseBasedChunkGenerator {
-    protected final Holder<NoiseGeneratorSettings> patchedGeneratorSettings;
+    protected final Holder<NoiseGeneratorSettings> baseGeneratorSettings;
     protected final Holder<Atlas> atlas;
     protected final DensityFunction undergroundDensityFunction;
     protected final boolean enableCarvers;
@@ -41,8 +38,8 @@ public abstract class AtlasBasedChunkGenerator extends NoiseBasedChunkGenerator 
             DensityFunction undergroundDensityFunction,
             boolean enableCarvers
     ) {
-        super(biomeSource, baseGeneratorSettings);
-        this.patchedGeneratorSettings = patchedGeneratorSettings;
+        super(biomeSource, patchedGeneratorSettings);
+        this.baseGeneratorSettings = baseGeneratorSettings;
         this.atlas = atlas;
         this.undergroundDensityFunction = undergroundDensityFunction;
         this.enableCarvers = enableCarvers;
@@ -50,32 +47,13 @@ public abstract class AtlasBasedChunkGenerator extends NoiseBasedChunkGenerator 
         ((NoiseBasedChunkGeneratorAccessor) this).novoatlas$setGlobalFluidPicker(Suppliers.memoize(() -> this.pickFluid(this.generatorSettings().value())));
     }
 
-    @Override
-    @NonNull
-    public final Holder<NoiseGeneratorSettings> generatorSettings() {
-        return this.patchedGeneratorSettings();
-    }
-
-    @NonNull
-    public final Holder<NoiseGeneratorSettings> patchedGeneratorSettings() {
-        return this.patchedGeneratorSettings;
-    }
-
     @NonNull
     public final Holder<NoiseGeneratorSettings> baseGeneratorSettings() {
-        return super.generatorSettings();
+        return this.baseGeneratorSettings;
     }
 
     public final Holder<Atlas> getAtlas() {
         return this.atlas;
-    }
-
-    public final DensityFunction getUndergroundDensityFunction() {
-        return undergroundDensityFunction;
-    }
-
-    public final boolean isEnableCarvers() {
-        return enableCarvers;
     }
 
     @Override
