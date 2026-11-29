@@ -43,11 +43,10 @@ public record BiomeMapLayer(
     public Holder<Biome> getBiome(
             int quartX,
             int quartZ,
-            ImageLoader loader,
             ImageTransform baseTransform,
             Holder<Biome> defaultBiome
     ) {
-        return this.biomes.value().getBiome(quartX, quartZ, loader, baseTransform, defaultBiome);
+        return this.biomes.value().getBiome(quartX, quartZ, baseTransform, defaultBiome);
     }
 
     private record Range(Optional<Integer> min, Optional<Integer> max) implements IntPredicate {

@@ -4,8 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.BoundColorMapping;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
-import com.thedeathlycow.novoatlas.impl.v2.image.data.ColorImageData;
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import com.thedeathlycow.novoatlas.impl.v2.math.CoordinateSpace;
@@ -53,7 +51,6 @@ public final class BiomeMap {
     public Holder<Biome> getBiome(
             int quartX,
             int quartZ,
-            ImageLoader loader,
             ImageTransform baseTransform,
             Holder<Biome> defaultBiome
     ) {
@@ -63,16 +60,16 @@ public final class BiomeMap {
                 quartX,
                 mergedTransform.getHorizontalScaleValue(),
                 mergedTransform.getRelativeOffsetZ(),
-                this.data.width(loader)
+                this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(
                 quartZ,
                 mergedTransform.getHorizontalScaleValue(),
                 mergedTransform.getRelativeOffsetZ(),
-                this.data.height(loader)
+                this.data.height()
         );
 
-        int color = this.data.getTruncated(xR, zR, this.transform, loader);
+        int color = this.data.getTruncated(xR, zR, this.transform);
 
         return this.mapping.getBiome(color, strict, defaultBiome);
     }

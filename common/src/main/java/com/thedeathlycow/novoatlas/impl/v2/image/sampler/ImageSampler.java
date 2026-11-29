@@ -1,8 +1,6 @@
 package com.thedeathlycow.novoatlas.impl.v2.image.sampler;
 
 import com.mojang.serialization.MapCodec;
-import com.thedeathlycow.novoatlas.impl.v2.image.data.ImageData;
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasBuiltinRegistries;
 import net.minecraft.util.Mth;
@@ -15,26 +13,26 @@ public interface ImageSampler {
             .dispatchMap(ImageSampler::codec, Function.identity());
 
     /// Gets the pixel value in pixel space. Coordinates are already wrapped for you, no need to apply wrapping.
-    int getPixelValue(int pixelX, int pixelZ, ImageLoader loader);
+    int getPixelValue(int pixelX, int pixelZ);
 
     /// Gets the width of the data in pixels.
-    int width(ImageLoader loader);
+    int width();
 
     /// Gets the height of the data in pixels.
-    int height(ImageLoader loader);
+    int height();
 
     /// The data's type codec. You should register this to [NovoAtlasBuiltinRegistries#IMAGE_SAMPLER_TYPE]
     MapCodec<? extends ImageSampler> codec();
 
-    default int getTruncated(double pixelXR, double pixelZR, ImageTransform transform, ImageLoader loader) {
-        return this.getWrappedPixelValue(Mth.floor(pixelXR), Mth.floor(pixelZR), transform, loader);
+    default int getTruncated(double pixelXR, double pixelZR, ImageTransform transform) {
+        return this.getWrappedPixelValue(Mth.floor(pixelXR), Mth.floor(pixelZR), transform);
     }
 
-    default int getWrappedPixelValue(int pixelX, int pixelZ, ImageTransform transform, ImageLoader loader) {
+    default int getWrappedPixelValue(int pixelX, int pixelZ, ImageTransform transform) {
         return transform.getImageWrapping().apply(
                 pixelX, pixelZ,
-                this.width(loader), this.height(loader),
-                (x1, z1) -> this.getPixelValue(x1, z1, loader)
+                this.width(), this.height(),
+                this::getPixelValue
         );
     }
 }
