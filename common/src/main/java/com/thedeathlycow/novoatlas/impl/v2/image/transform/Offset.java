@@ -3,6 +3,12 @@ package com.thedeathlycow.novoatlas.impl.v2.image.transform;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+/// Offsets the values of a map in x, y, and z axes. Note that the y offset is the only one in actual blocks, the x and
+/// z offsets are relative to the size of the map.
+///
+/// @param absoluteY The y offset, in units of absolute blocks.
+/// @param relativeX The x offset, in units of a map's width.
+/// @param relativeZ The z offset, in units of a map's height.
 public record Offset(
         int absoluteY,
         double relativeX,

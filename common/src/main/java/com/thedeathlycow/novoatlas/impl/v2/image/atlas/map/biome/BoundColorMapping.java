@@ -9,7 +9,6 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.level.biome.Biome;
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Optional;
