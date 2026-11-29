@@ -24,8 +24,6 @@ public class NormalNoiseWithMap extends NormalNoise {
                         NoiseMap.CODEC
                                 .fieldOf("map")
                                 .forGetter(i -> i.map),
-                    ImageLoader.NOISE_MAP_CODEC
-                            .forGetter(i -> i.loader),
                     ImageTransform.CODEC
                             .optionalFieldOf("transform", ImageTransform.DEFAULT)
                             .forGetter(i -> i.transform)
@@ -33,13 +31,11 @@ public class NormalNoiseWithMap extends NormalNoise {
 
 
     private final Holder<NoiseMap> map;
-    private final Holder<ImageLoader> loader;
     private final ImageTransform transform;
 
-    public NormalNoiseWithMap(final NormalNoise.Parameters parameters, Holder<NoiseMap> map, Holder<ImageLoader> loader, ImageTransform transform) {
+    public NormalNoiseWithMap(final NormalNoise.Parameters parameters, Holder<NoiseMap> map, ImageTransform transform) {
         super(parameters);
         this.map = map;
-        this.loader = loader;
         this.transform = transform;
     }
 
@@ -67,7 +63,7 @@ public class NormalNoiseWithMap extends NormalNoise {
     public Noise create(final RandomSource random) {
         PositionalRandomFactory firstRandom = random.forkPositional();
         PositionalRandomFactory secondRandom = random.forkPositional();
-        NoiseStackWithMap.Builder stack = NoiseStackWithMap.builder(this.map.value(), this.loader.value(), this.transform);
+        NoiseStackWithMap.Builder stack = NoiseStackWithMap.builder(this.map.value(), this.transform);
 
         for (NormalNoise.OctaveInfo octave : this.octaves) {
             String octaveSeed = octave.seed();
