@@ -4,16 +4,14 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
-import com.thedeathlycow.novoatlas.impl.v2.image.data.ColorImageData;
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.world.level.biome.Biome;
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.function.IntPredicate;
 
 public record BiomeMapLayer(
@@ -49,16 +47,16 @@ public record BiomeMapLayer(
         return this.biomes.value().getBiome(quartX, quartZ, baseTransform, defaultBiome);
     }
 
-    private record Range(Optional<Integer> min, Optional<Integer> max) implements IntPredicate {
+    private record Range(OptionalInt min, OptionalInt max) implements IntPredicate {
         public static final Codec<Range> CODEC = RecordCodecBuilder.<Range>create(
                 instance -> instance.group(
                         Codec.INT
                                 .optionalFieldOf("min")
-                                .forGetter(Range::min),
+                                .forGetter(i -> wrap(i.min)),
                         Codec.INT
                                 .optionalFieldOf("max")
-                                .forGetter(Range::max)
-                ).apply(instance, Range::new)
+                                .forGetter(i -> wrap(i.max))
+                ).apply(instance, (min, max) -> new Range(unwrap(min), unwrap(max)))
         ).validate(range -> {
             int minValue = range.min.orElse(Integer.MIN_VALUE);
             int maxValue = range.max.orElse(Integer.MAX_VALUE);
@@ -76,6 +74,14 @@ public record BiomeMapLayer(
             int maxValue = this.max.orElse(Integer.MAX_VALUE);
 
             return minValue <= y && y <= maxValue;
+        }
+
+        private static Optional<Integer> wrap(OptionalInt opt) {
+            return opt.isPresent() ? Optional.of(opt.getAsInt()) : Optional.empty();
+        }
+
+        private static OptionalInt unwrap(Optional<Integer> opt) {
+            return opt.map(OptionalInt::of).orElseGet(OptionalInt::empty);
         }
     }
 }
