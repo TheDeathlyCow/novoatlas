@@ -12,7 +12,7 @@ public final class ColorHelper {
             STRING_CODEC.xmap(ColorHelper::toRGB, ColorHelper::fromRGB)
     );
 
-    private static DataResult<String> isValidColor(String str) {
+    public static DataResult<String> isValidColor(String str) {
         final int requiredLength = "#000000".length();
 
         if (str.length() != requiredLength) {
