@@ -2,7 +2,7 @@ package com.thedeathlycow.novoatlas.impl.v2.gen.chunk;
 
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.MapCodec;
-import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectPreliminaryHeight;
+import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import com.thedeathlycow.novoatlas.mixin.accessor.NoiseBasedChunkGeneratorAccessor;
@@ -90,7 +90,7 @@ public abstract class AtlasBasedChunkGenerator extends NoiseBasedChunkGenerator 
     static DensityFunction createPatchedPreliminaryDensity(final Holder<Atlas> atlas, final NoiseSettings noiseSettings) {
         final int minY = noiseSettings.minY();
         final int maxY = minY + noiseSettings.height();
-        return new GetDirectPreliminaryHeight(atlas.value().heightMap(), atlas.value().transform(), minY, maxY);
+        return new GetDirectHeight(atlas.value().heightMap(), atlas.value().transform(), -8, minY, maxY);
     }
 
     static DensityFunction createPatchedFinalDensity(final Holder<Atlas> atlas, final DensityFunction undergroundDensityFunction) {
