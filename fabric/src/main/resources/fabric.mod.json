@@ -18,10 +18,10 @@
     "environment": "*",
     "entrypoints": {
         "main": [
-            "com.thedeathlycow.novoatlas.impl.fabric.v1.NovoAtlasFabric"
+            "com.thedeathlycow.novoatlas.impl.fabric.NovoAtlasFabric"
         ],
         "client": [
-            "com.thedeathlycow.novoatlas.impl.fabric.v1.client.NovoAtlasClient"
+            "com.thedeathlycow.novoatlas.impl.fabric.client.NovoAtlasClient"
         ]
     },
     "mixins": [
