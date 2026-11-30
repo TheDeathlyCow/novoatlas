@@ -4,7 +4,6 @@ import com.thedeathlycow.novoatlas.impl.NovoAtlas;
 import com.thedeathlycow.novoatlas.impl.v2.gen.biome.SimpleAtlasBasedBiomeSource;
 import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.SimpleAtlasBasedChunkGenerator;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectHeight;
-import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectPreliminaryHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
@@ -82,7 +81,6 @@ public final class NovoAtlasNeoForge {
         if (event.getRegistryKey() == Registries.DENSITY_FUNCTION_TYPE) {
             event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("lerp_heightmap"), () -> LerpHeightMap.CODEC);
             event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("get_direct_height"), () -> GetDirectHeight.CODEC);
-            event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("get_direct_preliminary_height"), () -> GetDirectPreliminaryHeight.CODEC);
         }
 
         if (event.getRegistryKey() == NovoAtlasRegistries.IMAGE_DATA_PROVIDER_TYPE) {

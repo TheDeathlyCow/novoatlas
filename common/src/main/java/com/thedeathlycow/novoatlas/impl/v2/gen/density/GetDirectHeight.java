@@ -16,6 +16,7 @@ import org.jspecify.annotations.NonNull;
 public record GetDirectHeight(
         Holder<HeightMap> heightMap,
         ImageTransform transform,
+        int offset,
         int lowerBound,
         int upperBound
 ) implements DensityFunction {
@@ -27,6 +28,9 @@ public record GetDirectHeight(
                     ImageTransform.CODEC
                             .optionalFieldOf("transform", ImageTransform.DEFAULT)
                             .forGetter(i -> i.transform),
+                    Codec.INT
+                            .optionalFieldOf("offset", 0)
+                            .forGetter(i -> i.offset),
                     Codec.intRange(DimensionType.MIN_Y * 2, DimensionType.MAX_Y * 2)
                             .optionalFieldOf("lower_bound", -64)
                             .forGetter(i -> i.lowerBound),
@@ -45,7 +49,7 @@ public record GetDirectHeight(
     @Override
     @NonNull
     public DensitySampler compileSampler(DensityFunction.CompileContext context) {
-        return new Sampler(this.heightMap.value(), this.transform, this.lowerBound, this.upperBound);
+        return new Sampler(this.heightMap.value(), this.transform, this.offset, this.lowerBound, this.upperBound);
     }
 
     @Override
@@ -71,7 +75,7 @@ public record GetDirectHeight(
         return CODEC;
     }
 
-    private record Sampler(HeightMap heightMap, ImageTransform transform, int minValue,
+    private record Sampler(HeightMap heightMap, ImageTransform transform, int offset, int minValue,
                            int maxValue) implements DensitySampler {
         @Override
         public void sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
@@ -79,7 +83,7 @@ public record GetDirectHeight(
 
             for (int z = 0; z < volume.sizeZ(); z++) {
                 for (int x = 0; x < volume.sizeX(); x++) {
-                    final int elevation = this.heightMap.getHeightValue(volume.blockX(x), volume.blockZ(z), this.transform);
+                    final int elevation = this.heightMap.getHeightValue(volume.blockX(x), volume.blockZ(z), this.transform) + this.offset;
                     final float density = Mth.clamp(elevation, this.minValue, this.maxValue);
 
                     for (int y = 0; y < volume.sizeY(); y++) {
@@ -92,7 +96,7 @@ public record GetDirectHeight(
 
         @Override
         public float sampleValue(SamplerContext context, int blockX, int blockY, int blockZ) {
-            final int elevation = this.heightMap.getHeightValue(blockX, blockZ, this.transform);
+            final int elevation = this.heightMap.getHeightValue(blockX, blockZ, this.transform) + this.offset;
             return Mth.clamp(elevation, this.minValue, this.maxValue);
         }
     }
