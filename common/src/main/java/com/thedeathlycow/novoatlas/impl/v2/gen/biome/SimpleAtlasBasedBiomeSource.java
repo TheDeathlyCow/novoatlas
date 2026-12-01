@@ -17,19 +17,14 @@ public final class SimpleAtlasBasedBiomeSource extends BiomeSource {
             instance -> instance.group(
                     Atlas.CODEC
                             .fieldOf("atlas")
-                            .forGetter(i -> i.atlas),
-                    Biome.CODEC
-                            .fieldOf("default_biome")
-                            .forGetter(i -> i.defaultBiome)
+                            .forGetter(i -> i.atlas)
             ).apply(instance, SimpleAtlasBasedBiomeSource::new)
     );
 
     private final Holder<Atlas> atlas;
-    private final Holder<Biome> defaultBiome;
 
-    public SimpleAtlasBasedBiomeSource(Holder<Atlas> atlas, Holder<Biome> defaultBiome) {
+    public SimpleAtlasBasedBiomeSource(Holder<Atlas> atlas) {
         this.atlas = atlas;
-        this.defaultBiome = defaultBiome;
     }
 
     @Override
@@ -40,12 +35,11 @@ public final class SimpleAtlasBasedBiomeSource extends BiomeSource {
     @Override
     @NotNull
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        Stream<Holder<Biome>> atlasBiomes = this.atlas.value().collectPossibleBiomes();
-        return Stream.concat(Stream.of(this.defaultBiome), atlasBiomes);
+        return this.atlas.value().collectPossibleBiomes();
     }
 
     @Override
     public BiomeResolver createResolver(Climate.Sampler sampler) {
-        return this.atlas.value().createBiomeResolver(this.defaultBiome);
+        return this.atlas.value().createBiomeResolver();
     }
 }
