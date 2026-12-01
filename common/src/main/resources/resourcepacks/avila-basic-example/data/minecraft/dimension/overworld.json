@@ -7,8 +7,7 @@
         "underground_density_function": "novoatlas:caves",
         "biome_source": {
             "type": "novoatlas:simple_atlas",
-            "atlas": "avila-example:avila",
-            "default_biome": "minecraft:the_void"
+            "atlas": "avila-example:avila"
         }
     }
 }

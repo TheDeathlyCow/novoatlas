@@ -8,8 +8,7 @@
         "enable_carvers": false,
         "biome_source": {
             "type": "novoatlas:simple_atlas",
-            "atlas": "avila-no-caves-example:avila",
-            "default_biome": "minecraft:the_void"
+            "atlas": "avila-no-caves-example:avila"
         }
     }
 }

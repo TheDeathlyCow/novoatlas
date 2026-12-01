@@ -74,11 +74,11 @@ public final class Atlas {
         }
     }
 
-    public BiomeResolver createBiomeResolver(Holder<Biome> defaultBiome) {
+    public BiomeResolver createBiomeResolver() {
         if (this.caveBiomes.isEmpty()) {
-            return (quartX, _, quartZ) -> this.getSurfaceBiome(quartX, quartZ, defaultBiome);
+            return (quartX, _, quartZ) -> this.getSurfaceBiome(quartX, quartZ);
         } else {
-            return (quartX, quartY, quartZ) -> this.getBiomeWithCaves(quartX, quartY, quartZ, defaultBiome);
+            return (quartX, quartY, quartZ) -> this.getBiomeWithCaves(quartX, quartY, quartZ);
         }
     }
 
@@ -104,8 +104,8 @@ public final class Atlas {
     }
 
     @NotNull
-    private Holder<Biome> getBiomeWithCaves(int quartX, int quartY, int quartZ, Holder<Biome> defaultBiome) {
-        Holder<Biome> surfaceBiome = this.getSurfaceBiome(quartX, quartZ, defaultBiome);
+    private Holder<Biome> getBiomeWithCaves(int quartX, int quartY, int quartZ) {
+        Holder<Biome> surfaceBiome = this.getSurfaceBiome(quartX, quartZ);
 
         // ensures that cave biomes stay below the surface
         int blockY = QuartPos.toBlock(quartY);
@@ -125,7 +125,7 @@ public final class Atlas {
     }
 
     @NotNull
-    private Holder<Biome> getSurfaceBiome(int quartX, int quartZ, Holder<Biome> defaultBiome) {
-        return this.surfaceBiomeMap.value().getBiome(quartX, quartZ, this.transform, defaultBiome);
+    private Holder<Biome> getSurfaceBiome(int quartX, int quartZ) {
+        return this.surfaceBiomeMap.value().getBiome(quartX, quartZ, this.transform, null);
     }
 }

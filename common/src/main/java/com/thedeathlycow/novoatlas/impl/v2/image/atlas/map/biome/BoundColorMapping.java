@@ -45,7 +45,7 @@ public final class BoundColorMapping {
     }
 
     @NonNull
-    public Holder<Biome> getBiome(int color, boolean strict, Holder<Biome> defaultBiome) {
+    public Holder<Biome> getBiome(int color, boolean strict, @NonNull Holder<Biome> defaultBiome) {
         if (!this.cache.containsKey(color)) {
             return strict ? defaultBiome : this.getClosest(color).orElse(defaultBiome);
         } else {

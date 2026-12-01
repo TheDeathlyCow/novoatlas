@@ -9,11 +9,14 @@ import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import com.thedeathlycow.novoatlas.impl.v2.math.CoordinateSpace;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
+import com.thedeathlycow.novoatlas.impl.v2.registry.RegistryCodecHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -30,6 +33,8 @@ public final class BiomeMap {
                     ColorMappingData.LIST_CODEC
                             .fieldOf("color_mapping")
                             .forGetter(i -> i.mappingData),
+                    RegistryCodecHelper.optionalHolderFieldOf("default_biome", Biome.CODEC, Biomes.THE_VOID)
+                            .forGetter(i -> i.defaultBiome),
                     Codec.BOOL
                             .optionalFieldOf("strict", false)
                             .forGetter(i -> i.strict)
@@ -41,14 +46,16 @@ public final class BiomeMap {
     private final ImageSampler data;
     private final HolderSet<ColorMappingData> mappingData;
     private final Supplier<BoundColorMapping> mapping;
+    private final Holder<Biome> defaultBiome;
     private final boolean strict;
 
-    public BiomeMap(ImageTransform transform, ImageSampler data, HolderSet<ColorMappingData> mappingData, boolean strict) {
+    public BiomeMap(ImageTransform transform, ImageSampler data, HolderSet<ColorMappingData> mappingData, Holder<Biome> defaultBiome, boolean strict) {
         this.transform = transform;
         this.data = data;
         this.mappingData = mappingData;
         // this is a supplier because the reference holders are not yet bound at construction
         this.mapping = Suppliers.memoize(() -> BoundColorMapping.fromData(this.mappingData));
+        this.defaultBiome = defaultBiome;
         this.strict = strict;
     }
 
@@ -57,7 +64,7 @@ public final class BiomeMap {
             int quartX,
             int quartZ,
             ImageTransform baseTransform,
-            Holder<Biome> defaultBiome
+            @Nullable Holder<Biome> surfaceBiome
     ) {
         ImageTransform mergedTransform = this.transform.merge(baseTransform);
 
@@ -75,8 +82,7 @@ public final class BiomeMap {
         );
 
         int color = this.data.getTruncated(xR, zR, this.transform);
-
-        return this.mapping.get().getBiome(color, strict, defaultBiome);
+        return this.mapping.get().getBiome(color, strict, surfaceBiome != null ? surfaceBiome : this.defaultBiome);
     }
 
     public Stream<Holder<Biome>> collectPossibleBiomes() {
