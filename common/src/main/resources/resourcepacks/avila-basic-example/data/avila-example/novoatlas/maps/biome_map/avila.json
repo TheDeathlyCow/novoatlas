@@ -20,24 +20,5 @@
         "image_id": "avila-example:avila"
     },
     "strict": false,
-    "color_mapping": {
-        "biomes": {
-            "#6D923D": "minecraft:plains",
-            "#C4B058": "minecraft:beach",
-            "#338C2A": "minecraft:jungle",
-            "#738533": "minecraft:sparse_jungle",
-            "#AEA54A": "minecraft:desert",
-            "#FFFFFF": "minecraft:jagged_peaks",
-            "#7FC458": "minecraft:meadow",
-            "#8AAD88": "minecraft:grove",
-            "#224D20": "minecraft:old_growth_spruce_taiga",
-            "#525252": "minecraft:stony_shore",
-            "#313A8B": "minecraft:ocean",
-            "#474D90": "minecraft:warm_ocean",
-            "#19248A": "minecraft:cold_ocean",
-            "#10175E": "minecraft:deep_ocean",
-            "#939393": "minecraft:stony_peaks",
-            "#338553": "minecraft:taiga"
-        }
-    }
+    "color_mapping": "#novoatlas:is_overworld/surface"
 }

@@ -16,6 +16,7 @@ public class BootstrappedRegistryProvider extends FabricDynamicRegistryProvider 
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
         entries.addAll(registries.lookupOrThrow(Registries.DENSITY_FUNCTION));
+        entries.addAll(registries.lookupOrThrow(NovoAtlasRegistries.COLOR_MAPPING));
         entries.addAll(registries.lookupOrThrow(NovoAtlasRegistries.IMAGE_LOADER));
     }
 
