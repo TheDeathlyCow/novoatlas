@@ -1,6 +1,0 @@
-// 26.3	-999999999-01-01T00:00:00	NovoAtlas/NovoAtlasBootstrappedRegistryProvider
-30f32070e3f180d16fbaef7cdab41bb04ac37431 data/novoatlas/novoatlas/image_loader/color.json
-b77799d732eb97572b09a6aa6325c5b4cf5648f6 data/novoatlas/novoatlas/image_loader/grayscale.json
-799759863f0ea6dadd236eb8f73732fa7929b6fc data/novoatlas/worldgen/density_function/caves.json
-799759863f0ea6dadd236eb8f73732fa7929b6fc data/novoatlas/worldgen/density_function/no_cave_entrances.json
-180505679cfe0cca79bae51fdda0296b7cd9c493 data/novoatlas/worldgen/density_function/no_caves.json

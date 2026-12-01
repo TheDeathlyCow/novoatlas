@@ -1,5 +1,6 @@
 package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map;
 
+import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v1.image.biome.BiomeColorEntry;
@@ -15,6 +16,7 @@ import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.world.level.biome.Biome;
 import org.jspecify.annotations.NonNull;
 
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public final class BiomeMap {
@@ -39,14 +41,15 @@ public final class BiomeMap {
     private final ImageTransform transform;
     private final ImageSampler data;
     private final HolderSet<ColorMappingData> mappingData;
-    private final BoundColorMapping mapping;
+    private final Supplier<BoundColorMapping> mapping;
     private final boolean strict;
 
     public BiomeMap(ImageTransform transform, ImageSampler data, HolderSet<ColorMappingData> mappingData, boolean strict) {
         this.transform = transform;
         this.data = data;
         this.mappingData = mappingData;
-        this.mapping = BoundColorMapping.fromData(mappingData);
+        // this is a supplier because the reference holders are not yet bound at construction
+        this.mapping = Suppliers.memoize(() -> BoundColorMapping.fromData(this.mappingData));
         this.strict = strict;
     }
 
@@ -74,10 +77,10 @@ public final class BiomeMap {
 
         int color = this.data.getTruncated(xR, zR, this.transform);
 
-        return this.mapping.getBiome(color, strict, defaultBiome);
+        return this.mapping.get().getBiome(color, strict, defaultBiome);
     }
 
     public Stream<Holder<Biome>> collectPossibleBiomes() {
-        return this.mapping.collectPossibleBiomes();
+        return this.mapping.get().collectPossibleBiomes();
     }
 }
