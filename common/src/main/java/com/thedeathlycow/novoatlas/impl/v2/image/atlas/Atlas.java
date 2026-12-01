@@ -8,7 +8,9 @@ import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.BiomeMapLayer;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.codec.RegistryCodecs;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
 import org.jetbrains.annotations.NotNull;
@@ -35,7 +37,10 @@ public final class Atlas {
                             .forGetter(i -> i.surfaceBiomeMap),
                     BiomeMapLayer.CODEC.listOf()
                             .optionalFieldOf("cave_biomes", Collections.emptyList())
-                            .forGetter(i -> i.caveBiomes)
+                            .forGetter(i -> i.caveBiomes),
+                    ExtraCodecs.NON_NEGATIVE_INT
+                            .optionalFieldOf("surface_range", 12)
+                            .forGetter(i -> i.surfaceRange)
             ).apply(instance, Atlas::new)
     );
 
@@ -46,18 +51,24 @@ public final class Atlas {
     private final Optional<Holder<HeightMap>> fluidHeightMap;
     private final Holder<BiomeMap> surfaceBiomeMap;
     private final List<BiomeMapLayer> caveBiomes;
+    private final int surfaceRange;
 
-    public Atlas(ImageTransform transform, Holder<HeightMap> heightMap, Optional<Holder<HeightMap>> fluidHeightMap, Holder<BiomeMap> surfaceBiomeMap, List<BiomeMapLayer> caveBiomes) {
+    public Atlas(ImageTransform transform, Holder<HeightMap> heightMap, Optional<Holder<HeightMap>> fluidHeightMap, Holder<BiomeMap> surfaceBiomeMap, List<BiomeMapLayer> caveBiomes, int surfaceRange) {
         this.transform = transform;
         this.heightMap = heightMap;
         this.fluidHeightMap = fluidHeightMap;
         this.surfaceBiomeMap = surfaceBiomeMap;
         this.caveBiomes = caveBiomes;
+        this.surfaceRange = surfaceRange;
     }
 
-    public int sampleFluidHeight(int x, int z, int seaLevel) {
+    public int sampleHeight(int blockX, int blockZ) {
+        return this.heightMap.value().getHeightValue(blockX, blockZ, this.transform);
+    }
+
+    public int sampleFluidHeight(int blockX, int blockZ, int seaLevel) {
         if (this.fluidHeightMap.isPresent()) {
-            return this.fluidHeightMap.orElseThrow().value().getHeightValue(x, z, this.transform);
+            return this.fluidHeightMap.orElseThrow().value().getHeightValue(blockX, blockZ, this.transform);
         } else {
             return seaLevel;
         }
@@ -96,8 +107,16 @@ public final class Atlas {
     private Holder<Biome> getBiomeWithCaves(int quartX, int quartY, int quartZ, Holder<Biome> defaultBiome) {
         Holder<Biome> surfaceBiome = this.getSurfaceBiome(quartX, quartZ, defaultBiome);
 
+        // ensures that cave biomes stay below the surface
+        int blockY = QuartPos.toBlock(quartY);
+        int elevation = this.sampleHeight(QuartPos.toBlock(quartX), QuartPos.toBlock(quartZ));
+
+        if (blockY > elevation - this.surfaceRange) {
+            return surfaceBiome;
+        }
+
         for (BiomeMapLayer layer : this.caveBiomes) {
-            if (layer.isInLayer(quartY)) {
+            if (layer.isBlockInLayer(blockY)) {
                 return layer.getBiome(quartX, quartZ, this.transform, surfaceBiome);
             }
         }
