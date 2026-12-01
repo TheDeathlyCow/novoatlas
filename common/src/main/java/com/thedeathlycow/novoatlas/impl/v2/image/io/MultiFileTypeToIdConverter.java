@@ -1,6 +1,5 @@
 package com.thedeathlycow.novoatlas.impl.v2.image.io;
 
-import com.thedeathlycow.novoatlas.impl.v1.image.MapImage;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
