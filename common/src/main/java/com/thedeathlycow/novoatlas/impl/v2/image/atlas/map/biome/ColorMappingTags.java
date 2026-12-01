@@ -2,7 +2,6 @@ package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome;
 
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 
 public final class ColorMappingTags {

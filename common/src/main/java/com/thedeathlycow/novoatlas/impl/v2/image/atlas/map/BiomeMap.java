@@ -3,7 +3,6 @@ package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map;
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.thedeathlycow.novoatlas.impl.v1.image.biome.BiomeColorEntry;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.BoundColorMapping;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;

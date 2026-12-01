@@ -2,10 +2,9 @@ package com.thedeathlycow.novoatlas.impl.v2.registry;
 
 import com.mojang.serialization.MapCodec;
 import com.thedeathlycow.novoatlas.impl.platform.Services;
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageDataProvider;
-import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
-import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Interpolator;
+import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageDataProvider;
+import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import net.minecraft.core.Registry;
 
 public final class NovoAtlasBuiltinRegistries {
