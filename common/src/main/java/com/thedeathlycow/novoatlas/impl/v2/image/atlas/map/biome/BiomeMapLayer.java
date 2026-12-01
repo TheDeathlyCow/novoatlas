@@ -31,11 +31,11 @@ public record BiomeMapLayer(
     );
 
     public boolean isBlockInLayer(int blockY) {
-        return this.isInLayer(blockY);
+        return this.yRange.test(blockY);
     }
 
     public boolean isInLayer(int quartY) {
-        return this.isInLayer(QuartPos.toBlock(quartY));
+        return this.isBlockInLayer(QuartPos.toBlock(quartY));
     }
 
     public Stream<Holder<Biome>> collectPossibleBiomes() {
