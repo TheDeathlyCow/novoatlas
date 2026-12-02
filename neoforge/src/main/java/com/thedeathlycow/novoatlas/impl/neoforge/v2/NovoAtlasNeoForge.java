@@ -52,6 +52,7 @@ public final class NovoAtlasNeoForge {
     }
 
     private static void registerRegistries(NewRegistryEvent event) {
+        event.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE);
         event.register(NovoAtlasBuiltinRegistries.IMAGE_SAMPLER_TYPE);
         event.register(NovoAtlasBuiltinRegistries.INTERPOLATOR_TYPE);
     }
