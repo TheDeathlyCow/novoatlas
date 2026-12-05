@@ -1,0 +1,5 @@
+{
+  "data_provider": {
+    "type": "novoatlas:grayscale_16_bit"
+  }
+}

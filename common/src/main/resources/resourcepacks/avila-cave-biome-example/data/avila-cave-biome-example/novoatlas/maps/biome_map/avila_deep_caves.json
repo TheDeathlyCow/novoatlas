@@ -1,0 +1,9 @@
+{
+    "data": {
+        "type": "novoatlas:single_image",
+        "loader": "novoatlas:color",
+        "image_id": "avila-cave-biome-example:avila_deep_caves"
+    },
+    "strict": false,
+    "color_mapping": "#novoatlas:is_overworld/caves"
+}

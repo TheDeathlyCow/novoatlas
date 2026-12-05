@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#novoatlas:is_overworld/surface",
+      "required": false
+    },
+    {
+      "id": "#novoatlas:is_overworld/caves",
+      "required": false
+    }
+  ]
+}
