@@ -6,6 +6,7 @@ import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.BiomeMapLayer;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
+import com.thedeathlycow.novoatlas.impl.v2.math.CoordinateSpace;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -71,6 +72,14 @@ public final class Atlas {
             return this.fluidHeightMap.orElseThrow().value().getHeightValue(blockX, blockZ, this.transform);
         } else {
             return seaLevel;
+        }
+    }
+
+    public boolean isBlockInsideFluidHeightMap(int blockX, int blockZ) {
+        if (this.fluidHeightMap.isPresent()) {
+            return this.fluidHeightMap.orElseThrow().value().isBlockInsideMap(blockX, blockZ, this.transform);
+        } else {
+            return false;
         }
     }
 

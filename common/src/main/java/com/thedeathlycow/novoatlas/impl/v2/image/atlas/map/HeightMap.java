@@ -2,6 +2,7 @@ package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.thedeathlycow.novoatlas.impl.v1.image.MapInfo;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Interpolator;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
