@@ -2,6 +2,7 @@ package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.thedeathlycow.novoatlas.impl.v1.image.MapInfo;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Interpolator;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.ImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
@@ -10,6 +11,7 @@ import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.util.Mth;
+import org.joml.Vector2fc;
 import org.joml.Vector2i;
 
 public final class HeightMap {
@@ -68,6 +70,20 @@ public final class HeightMap {
                 Mth.floor(CoordinateSpace.indexToCoord(width, horizontalScale, offsetX, width)),
                 Mth.floor(CoordinateSpace.indexToCoord(height, horizontalScale, offsetZ, height))
         );
+    }
+
+    public boolean isBlockInsideMap(int blockX, int blockZ, ImageTransform baseTransform) {
+        final ImageTransform mergedTransform = this.transform.merge(baseTransform);
+        final int width = this.data.width();
+        final int height = this.data.height();
+        final float horizontalScale = mergedTransform.getHorizontalScaleValue();
+        final double offsetX = mergedTransform.getRelativeOffsetX();
+        final double offsetZ = mergedTransform.getRelativeOffsetZ();
+
+        double xR = CoordinateSpace.coordToIndexWithAlpha(blockX, horizontalScale, offsetX, width);
+        double zR = CoordinateSpace.coordToIndexWithAlpha(blockZ, horizontalScale, offsetZ, height);
+
+        return xR >= 0 && xR <= width && zR >= 0 && zR <= height;
     }
 
     public record Bounds(int minBlockX, int minBlockZ, int maxBlockX, int maxBlockZ) {
