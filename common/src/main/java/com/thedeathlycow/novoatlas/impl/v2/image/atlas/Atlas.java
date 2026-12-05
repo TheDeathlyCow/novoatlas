@@ -75,6 +75,10 @@ public final class Atlas {
         }
     }
 
+    public boolean isBlockInsideHeightMap(int blockX, int blockZ) {
+        return this.heightMap.value().isBlockInsideMap(blockX, blockZ, this.transform);
+    }
+
     public boolean isBlockInsideFluidHeightMap(int blockX, int blockZ) {
         if (this.fluidHeightMap.isPresent()) {
             return this.fluidHeightMap.orElseThrow().value().isBlockInsideMap(blockX, blockZ, this.transform);
@@ -93,6 +97,14 @@ public final class Atlas {
 
     public Holder<HeightMap> heightMap() {
         return heightMap;
+    }
+
+    public Holder<BiomeMap> surfaceBiomeMap() {
+        return surfaceBiomeMap;
+    }
+
+    public List<BiomeMapLayer> caveBiomes() {
+        return caveBiomes;
     }
 
     public ImageTransform transform() {
