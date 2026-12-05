@@ -1,0 +1,7 @@
+{
+  "data": {
+    "type": "novoatlas:single_image",
+    "loader": "novoatlas:grayscale",
+    "image_id": "noisemap-example:grayscale/black"
+  }
+}

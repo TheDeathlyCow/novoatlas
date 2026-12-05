@@ -8,6 +8,7 @@ import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.NoiseMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bicubic;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bilinear;
@@ -37,6 +38,7 @@ public class NovoAtlasFabric implements ModInitializer {
 
         DynamicRegistries.register(NovoAtlasRegistries.IMAGE_LOADER, ImageLoader.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.HEIGHT_MAP, HeightMap.DIRECT_CODEC);
+        DynamicRegistries.register(NovoAtlasRegistries.NOISE_MAP, NoiseMap.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.BIOME_MAP, BiomeMap.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.COLOR_MAPPING, ColorMappingData.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.ATLAS, Atlas.DIRECT_CODEC);

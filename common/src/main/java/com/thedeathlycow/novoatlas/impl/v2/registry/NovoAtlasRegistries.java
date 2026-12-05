@@ -5,6 +5,7 @@ import com.thedeathlycow.novoatlas.impl.NovoAtlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.NoiseMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
 import com.thedeathlycow.novoatlas.impl.v2.image.data.ColorImageData;
 import com.thedeathlycow.novoatlas.impl.v2.image.data.GrayscaleImageData;
@@ -21,6 +22,8 @@ public final class NovoAtlasRegistries {
     public static final ResourceKey<Registry<ColorImageData>> COLOR_IMAGES = ResourceKey.createRegistryKey(NovoAtlas.id("images/color"));
 
     public static final ResourceKey<Registry<HeightMap>> HEIGHT_MAP = ResourceKey.createRegistryKey(NovoAtlas.id("maps/height_map"));
+
+    public static final ResourceKey<Registry<NoiseMap>> NOISE_MAP = ResourceKey.createRegistryKey(NovoAtlas.id("maps/noise_map"));
 
     public static final ResourceKey<Registry<BiomeMap>> BIOME_MAP = ResourceKey.createRegistryKey(NovoAtlas.id("maps/biome_map"));
 
