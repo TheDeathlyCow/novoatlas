@@ -1,6 +1,7 @@
 package com.thedeathlycow.novoatlas.impl.neoforge.v2;
 
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
+import com.thedeathlycow.novoatlas.impl.v2.gen.biome.BlendAtlasToRandomBiomeSource;
 import com.thedeathlycow.novoatlas.impl.v2.gen.biome.SimpleAtlasBasedBiomeSource;
 import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.BlendAtlasToRandomChunkGenerator;
 import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.SimpleAtlasBasedChunkGenerator;
@@ -82,6 +83,7 @@ public final class NovoAtlasNeoForge {
 
         if (event.getRegistryKey() == Registries.BIOME_SOURCE) {
             event.register(Registries.BIOME_SOURCE, NovoAtlas.id("simple_atlas"), () -> SimpleAtlasBasedBiomeSource.CODEC);
+            event.register(Registries.BIOME_SOURCE, NovoAtlas.expId("blend_atlas_to_random"), () -> BlendAtlasToRandomBiomeSource.CODEC);
         }
 
         if (event.getRegistryKey() == Registries.DENSITY_FUNCTION_TYPE) {

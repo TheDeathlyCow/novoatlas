@@ -1,6 +1,7 @@
 package com.thedeathlycow.novoatlas.impl.fabric.v2;
 
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
+import com.thedeathlycow.novoatlas.impl.v2.gen.biome.BlendAtlasToRandomBiomeSource;
 import com.thedeathlycow.novoatlas.impl.v2.gen.biome.SimpleAtlasBasedBiomeSource;
 import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.BlendAtlasToRandomChunkGenerator;
 import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.SimpleAtlasBasedChunkGenerator;
@@ -48,6 +49,7 @@ public class NovoAtlasFabric implements ModInitializer {
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, NovoAtlas.expId("blend_atlas_to_random"), BlendAtlasToRandomChunkGenerator.CODEC);
 
         Registry.register(BuiltInRegistries.BIOME_SOURCE, NovoAtlas.id("simple_atlas"), SimpleAtlasBasedBiomeSource.CODEC);
+        Registry.register(BuiltInRegistries.BIOME_SOURCE, NovoAtlas.expId("blend_atlas_to_random"), BlendAtlasToRandomBiomeSource.CODEC);
 
         Registry.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("grayscale_16_bit"), ImageDataProvider.Grayscale16Bit.CODEC);
         Registry.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("color_32_bit"), ImageDataProvider.Color32Bit.CODEC);
