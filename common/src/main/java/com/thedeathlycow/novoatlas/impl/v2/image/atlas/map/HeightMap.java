@@ -9,6 +9,8 @@ import com.thedeathlycow.novoatlas.impl.v2.math.CoordinateSpace;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
+import net.minecraft.util.Mth;
+import org.joml.Vector2i;
 
 public final class HeightMap {
     public static final Codec<HeightMap> DIRECT_CODEC = RecordCodecBuilder.create(
@@ -37,7 +39,7 @@ public final class HeightMap {
         double xR = CoordinateSpace.coordToIndexWithAlpha(
                 coordX,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetZ(),
+                mergedTransform.getRelativeOffsetX(),
                 this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(
@@ -50,5 +52,33 @@ public final class HeightMap {
         double height = transform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform));
 
         return (int) Math.round(mergedTransform.getVerticalScaleValue() * height + mergedTransform.getStartingY());
+    }
+
+    public Bounds computeBounds(ImageTransform baseTransform) {
+        final ImageTransform mergedTransform = this.transform.merge(baseTransform);
+        final int width = this.data.width();
+        final int height = this.data.height();
+        final float horizontalScale = mergedTransform.getHorizontalScaleValue();
+        final double offsetX = mergedTransform.getRelativeOffsetX();
+        final double offsetZ = mergedTransform.getRelativeOffsetZ();
+
+        return new Bounds(
+                Mth.floor(CoordinateSpace.indexToCoord(0, horizontalScale, offsetX, width)),
+                Mth.floor(CoordinateSpace.indexToCoord(0, horizontalScale, offsetZ, height)),
+                Mth.floor(CoordinateSpace.indexToCoord(width, horizontalScale, offsetX, width)),
+                Mth.floor(CoordinateSpace.indexToCoord(height, horizontalScale, offsetZ, height))
+        );
+    }
+
+    public record Bounds(int minBlockX, int minBlockZ, int maxBlockX, int maxBlockZ) {
+        public double getDistanceToEdge(int x, int z) {
+            Vector2i p = new Vector2i(x, z);
+            Vector2i clampedEdgePoint = new Vector2i(
+                    Mth.clamp(p.x(), this.minBlockX, this.maxBlockX),
+                    Mth.clamp(p.y(), this.minBlockZ, this.maxBlockZ)
+            );
+
+            return p.distance(clampedEdgePoint);
+        }
     }
 }
