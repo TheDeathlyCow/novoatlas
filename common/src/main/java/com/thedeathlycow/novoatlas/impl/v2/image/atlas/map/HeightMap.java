@@ -9,6 +9,9 @@ import com.thedeathlycow.novoatlas.impl.v2.math.CoordinateSpace;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
+import net.minecraft.util.Mth;
+import org.joml.Vector2fc;
+import org.joml.Vector2i;
 
 public final class HeightMap implements ImageWithMeta {
     public static final Codec<HeightMap> DIRECT_CODEC = RecordCodecBuilder.create(
@@ -37,7 +40,7 @@ public final class HeightMap implements ImageWithMeta {
         double xR = CoordinateSpace.coordToIndexWithAlpha(
                 coordX,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetZ(),
+                mergedTransform.getRelativeOffsetX(),
                 this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(
