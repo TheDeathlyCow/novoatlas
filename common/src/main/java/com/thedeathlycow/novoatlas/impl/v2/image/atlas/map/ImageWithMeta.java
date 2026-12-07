@@ -36,34 +36,29 @@ public sealed interface ImageWithMeta permits BiomeMap, HeightMap {
         );
     }
 
-    /// Checks if the given coordinate point is inside the image.
-    ///
-    /// @param coordX The X-point to test, in the coordinate space of the image (e.g., in blocks or in biome quarts).
-    /// @param coordZ The z-point to test, in the coordinate space of the image (e.g., in blocks or in biome quarts).
-    /// @param baseTransform A base transform from an atlas.
-    default boolean isCoordInsideMap(int coordX, int coordZ, ImageTransform baseTransform) {
-        final ImageTransform mergedTransform = this.transform().merge(baseTransform);
-        final int width = this.data().width();
-        final int height = this.data().height();
-        final float horizontalScale = mergedTransform.getHorizontalScaleValue();
-        final double offsetX = mergedTransform.getRelativeOffsetX();
-        final double offsetZ = mergedTransform.getRelativeOffsetZ();
-
-        double xR = CoordinateSpace.coordToIndexWithAlpha(coordX, horizontalScale, offsetX, width);
-        double zR = CoordinateSpace.coordToIndexWithAlpha(coordZ, horizontalScale, offsetZ, height);
-
-        return xR >= 0 && xR <= width && zR >= 0 && zR <= height;
-    }
-
     record Bounds(int minCoordX, int minCoordZ, int maxCoordX, int maxCoordZ) {
-        public double getDistanceToEdge(int x, int z) {
-            Vector2i p = new Vector2i(x, z);
+        public Bounds {
+            assert maxCoordX >= minCoordX;
+            assert maxCoordZ >= minCoordZ;
+        }
+
+        /// Gets the distance from the given `(x, z)` coordinate to the nearest point in the bounds.
+        ///
+        /// For points inside the bounds, returns `0`. For points outside the bounds, returns the distance to the
+        /// clamped edge point.
+        public double getDistanceToBounds(int coordX, int coordZ) {
+            Vector2i p = new Vector2i(coordX, coordZ);
             Vector2i clampedEdgePoint = new Vector2i(
                     Mth.clamp(p.x(), this.minCoordX, this.maxCoordX),
                     Mth.clamp(p.y(), this.minCoordZ, this.maxCoordZ)
             );
 
             return p.distance(clampedEdgePoint);
+        }
+
+        /// Checks if the given coordinate point is inside the bounds.
+        public boolean isInsideMap(int coordX, int coordZ) {
+            return coordX >= this.minCoordX && coordX <= this.maxCoordX && coordZ >= this.minCoordZ && coordZ <= this.maxCoordZ;
         }
     }
 }
