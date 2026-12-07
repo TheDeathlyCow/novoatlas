@@ -105,9 +105,9 @@ public class BlendAtlasToRandomBiomeSource extends BiomeSource {
                 return this.insideMapResolver.getNoiseBiome(quartX, quartY, quartZ);
             }
 
-            float distanceToEdge = (float) bounds.getDistanceToEdge(quartX, quartZ);
+            float distanceToEdge = (float) bounds.getDistanceToEdge(blockX, blockZ);
 
-            float alpha = Blending.smoothstep(0, this.blendDistance, distanceToEdge);
+            float alpha = Blending.smoothstep(0, this.blendDistance * 4f, distanceToEdge);
 
             if (alpha >= 1.0f) {
                 return this.outsideMapResolver.getNoiseBiome(quartX, quartY, quartZ);
