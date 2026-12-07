@@ -39,7 +39,7 @@ public sealed interface ImageWithMeta permits BiomeMap, HeightMap {
     /// Checks if the given coordinate point is inside the image.
     ///
     /// @param coordX The X-point to test, in the coordinate space of the image (e.g., in blocks or in biome quarts).
-    /// @param coordZ The z-point to test, in the coordinate space of the image (e.g., in blocks or in biome quarts).z
+    /// @param coordZ The z-point to test, in the coordinate space of the image (e.g., in blocks or in biome quarts).
     /// @param baseTransform A base transform from an atlas.
     default boolean isCoordInsideMap(int coordX, int coordZ, ImageTransform baseTransform) {
         final ImageTransform mergedTransform = this.transform().merge(baseTransform);
