@@ -147,7 +147,8 @@ public final class NovoAtlasNeoForge {
                     NovoAtlas.id("resourcepacks/noisemap-example"),
                     PackType.SERVER_DATA,
                     Component.literal("novoatlas/noisemap-example"),
-                    packSource,
+//                    Since NoiseMaps are an advanced feature, don't enable the example pack by default (plus, it would fuck with normal worlds)
+                    PackSource.FEATURE,
                     false,
                     Pack.Position.TOP
             );
