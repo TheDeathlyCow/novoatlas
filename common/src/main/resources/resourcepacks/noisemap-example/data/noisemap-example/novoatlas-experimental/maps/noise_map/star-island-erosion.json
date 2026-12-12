@@ -1,15 +1,17 @@
 {
   "transform": {
-    "offset": {
-      "absolute_y": 0,
-      "relative_x": 0,
-      "relative_z": 0
+    "center_offset": {
+      "x": 0,
+      "z": 0
     },
+    "starting_y": 0,
     "scaling": {
       "vertical_scale": 0.75,
       "horizontal_scale": {
         "value": 0.125,
-        "interpolation": "novoatlas:nearest_neighbor"
+        "interpolation": {
+          "type": "novoatlas:nearest_neighbor"
+        }
       }
     },
     "image_wrapping": "clamp_to_edge"

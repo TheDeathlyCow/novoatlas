@@ -42,13 +42,13 @@ public final class NoiseMap implements ImageWithMeta {
         double xR = CoordinateSpace.coordToIndexWithAlpha(
                 coordX,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetZ(),
+                mergedTransform.getOffsetX(),
                 this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(
                 coordZ,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetZ(),
+                mergedTransform.getOffsetZ(),
                 this.data.height()
         );
         double height = transform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform));
