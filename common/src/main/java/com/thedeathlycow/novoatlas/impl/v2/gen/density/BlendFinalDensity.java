@@ -106,7 +106,7 @@ public record BlendFinalDensity(
                         final float alpha = Blending.smoothstep(
                                 0,
                                 this.blendDistance,
-                                (float) bounds.getDistanceToEdge(volume.blockX(x), volume.blockZ(z))
+                                (float) bounds.getDistanceToBounds(volume.blockX(x), volume.blockZ(z))
                         );
                         final float tapering = taperWeight(alpha);
 

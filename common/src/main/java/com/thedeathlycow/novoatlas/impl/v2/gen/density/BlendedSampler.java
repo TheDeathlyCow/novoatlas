@@ -1,6 +1,7 @@
 package com.thedeathlycow.novoatlas.impl.v2.gen.density;
 
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.ImageWithMeta;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import com.thedeathlycow.novoatlas.impl.v2.math.Blending;
 import net.minecraft.util.Mth;
@@ -39,8 +40,8 @@ public interface BlendedSampler extends DensitySampler {
 
     @Override
     default float sampleValue(SamplerContext context, int blockX, int blockY, int blockZ) {
-        HeightMap.Bounds bounds = this.heightMap().computeBounds(this.transform());
-        float alpha = Blending.smoothstep(0, this.blendDistance(), (float) bounds.getDistanceToEdge(blockX, blockZ));
+        ImageWithMeta.Bounds bounds = this.heightMap().computeBounds(this.transform());
+        float alpha = Blending.smoothstep(0, this.blendDistance(), (float) bounds.getDistanceToBounds(blockX, blockZ));
 
         if (alpha >= 1.0) {
             return this.outsideMap().sampleValue(context, blockX, blockY, blockZ);
@@ -58,19 +59,19 @@ public interface BlendedSampler extends DensitySampler {
     float sampleBlendedValue(SamplerContext context, int blockX, int blockY, int blockZ, float alpha);
 
     private boolean volumeOverlapsHeightMap(DensityVolume volume, int buffer) {
-        HeightMap.Bounds bounds = this.heightMap().computeBounds(this.transform());
+        ImageWithMeta.Bounds bounds = this.heightMap().computeBounds(this.transform());
 
-        return volume.minBlockX() <= bounds.maxBlockX() + buffer
-                && volume.maxBlockX() >= bounds.minBlockX() - buffer
-                && volume.minBlockZ() <= bounds.maxBlockZ() + buffer
-                && volume.maxBlockZ() >= bounds.minBlockZ() - buffer;
+        return volume.minBlockX() <= bounds.maxCoordX() + buffer
+                && volume.maxBlockX() >= bounds.minCoordX() - buffer
+                && volume.minBlockZ() <= bounds.maxCoordZ() + buffer
+                && volume.maxBlockZ() >= bounds.minCoordZ() - buffer;
     }
 
     private boolean volumeInsideHeightMap(DensityVolume volume) {
         HeightMap.Bounds bounds = this.heightMap().computeBounds(this.transform());
-        return volume.minBlockX() >= bounds.minBlockX()
-                && volume.maxBlockX() <= bounds.maxBlockX()
-                && volume.minBlockZ() >= bounds.minBlockZ()
-                && volume.maxBlockZ() <= bounds.maxBlockZ();
+        return volume.minBlockX() >= bounds.minCoordX()
+                && volume.maxBlockX() <= bounds.maxCoordX()
+                && volume.minBlockZ() >= bounds.minCoordZ()
+                && volume.maxBlockZ() <= bounds.maxCoordZ();
     }
 }

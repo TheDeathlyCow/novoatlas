@@ -95,7 +95,7 @@ public record BlendSurfaceDensity(
                         final float alpha = Blending.smoothstep(
                                 0,
                                 this.blendDistance,
-                                (float) bounds.getDistanceToEdge(volume.blockX(x), volume.blockZ(z))
+                                (float) bounds.getDistanceToBounds(volume.blockX(x), volume.blockZ(z))
                         );
 
                         for (int y = 0; y < volume.sizeY(); y++) {

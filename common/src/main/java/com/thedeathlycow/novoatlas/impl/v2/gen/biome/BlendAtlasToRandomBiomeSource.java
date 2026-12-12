@@ -3,12 +3,10 @@ package com.thedeathlycow.novoatlas.impl.v2.gen.biome;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
-import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
-import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.ImageWithMeta;
 import com.thedeathlycow.novoatlas.impl.v2.math.Blending;
 import com.thedeathlycow.novoatlas.mixin.accessor.BiomeSourceAccessor;
 import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
 import net.minecraft.data.worldgen.NoiseData;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
@@ -73,10 +71,12 @@ public class BlendAtlasToRandomBiomeSource extends BiomeSource {
 
     @Override
     public BiomeResolver createResolver(Climate.Sampler sampler) {
-        BiomeResolver insideMapResolver = this.atlas.value().createBiomeResolver();
+        Atlas atlas = this.atlas.value();
+        BiomeResolver insideMapResolver = atlas.createBiomeResolver();
         BiomeResolver outsideMapResolver = this.outsideMap.createResolver(sampler);
+
         return new BlendAtlasToRandomBiomeSource.BlendedBiomeResolver(
-                this.atlas.value(),
+                atlas.surfaceBiomeMap().value().computeBounds(atlas.transform()),
                 insideMapResolver,
                 outsideMapResolver,
                 this.blendDistance,
@@ -85,7 +85,7 @@ public class BlendAtlasToRandomBiomeSource extends BiomeSource {
     }
 
     private record BlendedBiomeResolver(
-            Atlas atlas,
+            ImageWithMeta.Bounds bounds,
             BiomeResolver insideMapResolver,
             BiomeResolver outsideMapResolver,
             float blendDistance,
@@ -93,21 +93,13 @@ public class BlendAtlasToRandomBiomeSource extends BiomeSource {
     ) implements BiomeResolver {
         @Override
         public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
-            // TODO: use surface map for bounds instead
-            HeightMap heightMap = this.atlas.heightMap().value();
-            HeightMap.Bounds bounds = heightMap.computeBounds(this.atlas.transform());
-            BiomeMap surfaceBiomes = this.atlas.surfaceBiomeMap().value();
-
-            int blockX = QuartPos.toBlock(quartX);
-            int blockZ = QuartPos.toBlock(quartZ);
-
-            if (this.atlas.isBlockInsideHeightMap(blockX, blockZ)) {
+            if (this.bounds.isInsideMap(quartX, quartZ)) {
                 return this.insideMapResolver.getNoiseBiome(quartX, quartY, quartZ);
             }
 
-            float distanceToEdge = (float) bounds.getDistanceToEdge(blockX, blockZ);
+            float distanceToEdge = (float) bounds.getDistanceToBounds(quartX, quartZ);
 
-            float alpha = Blending.smoothstep(0, this.blendDistance * 4f, distanceToEdge);
+            float alpha = Blending.smoothstep(0, this.blendDistance, distanceToEdge);
 
             if (alpha >= 1.0f) {
                 return this.outsideMapResolver.getNoiseBiome(quartX, quartY, quartZ);

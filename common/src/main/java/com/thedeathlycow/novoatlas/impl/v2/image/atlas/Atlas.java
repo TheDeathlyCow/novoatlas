@@ -75,13 +75,9 @@ public final class Atlas {
         }
     }
 
-    public boolean isBlockInsideHeightMap(int blockX, int blockZ) {
-        return this.heightMap.value().isBlockInsideMap(blockX, blockZ, this.transform);
-    }
-
     public boolean isBlockInsideFluidHeightMap(int blockX, int blockZ) {
         if (this.fluidHeightMap.isPresent()) {
-            return this.fluidHeightMap.orElseThrow().value().isBlockInsideMap(blockX, blockZ, this.transform);
+            return this.fluidHeightMap.orElseThrow().value().computeBounds(this.transform).isInsideMap(blockX, blockZ);
         } else {
             return false;
         }
