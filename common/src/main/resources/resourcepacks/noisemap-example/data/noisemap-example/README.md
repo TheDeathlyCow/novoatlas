@@ -4,9 +4,8 @@
 
 This is an advanced example datapack for NovoAtlas using `noise_map`s. With `noise_map`s, you can use an image to overwrite
 any vanilla or modded `minecraft:noise`  object. This allows you to guide world generation in a much gentler way than
-by directly dictating the elevation or biome at a particular point. In fact, because modifying noise functions is so
-unintrusive, modifying noise functions allows you to prescribe the worldgen of third-party datapacks like [Tectonic](https://github.com/Apollounknowndev/tectonic)! However, because you have less direct control over the terrain
-and biomes, it can be harder to achieve your desired results.
+by directly dictating the elevation or biome at a particular point. Because you have less direct control over the terrain and biomes, it can be harder to achieve your desired results.
+However, because modifying noise functions is so unintrusive, modifying noise functions allows you to prescribe the worldgen of third-party datapacks! Try generating a world with the `noisemap-example` datapack enabled, and then add worldgen datapacks below it in the order and see how they change the output! 
 
 ## What noises do
 
@@ -32,20 +31,20 @@ Overwriting a noise with NovoAtlas in your datapack is fairly simple. All you ha
   "base_amplitude": 1.2453007926713473,
   "base_octave": -10,
   "octave_count": 6,
-  "novoatlas:map": "noisemap-example:smudge"
+  "novoatlas:map": "noisemap-example:star-island"
 }
 ```
 
 Note: For now, noise maps live under the `novoatlas-experimental` namespace. When this feature becomes stable, it will be moved to the normal `novoatlas` namespace.
 
 ```json
-// noisemap-example/data/novoatlas-experimental/maps/noise_map/smudge.json
+// noisemap-example/data/novoatlas-experimental/maps/noise_map/star-island.json
 {
   "data": {
     "type": "novoatlas:single_image",
     "loader": "novoatlas:grayscale",
-    "image_id": "noisemap-example:smudge",
-//    points to noisemap-example/data/novoatlas/images/grayscale/smudge.png
+    "image_id": "noisemap-example:star-island",
+//    points to noisemap-example/data/novoatlas/images/grayscale/star-island.png
   }
 }
 ```
