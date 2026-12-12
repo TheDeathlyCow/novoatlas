@@ -35,8 +35,11 @@ Overwriting a noise with NovoAtlas in your datapack is fairly simple. All you ha
   "novoatlas:map": "noisemap-example:smudge"
 }
 ```
+
+Note: For now, noise maps live under the `novoatlas-experimental` namespace. When this feature becomes stable, it will be moved to the normal `novoatlas` namespace.
+
 ```json
-// noisemap-example/data/novoatlas/maps/noise_map/smudge.json
+// noisemap-example/data/novoatlas-experimental/maps/noise_map/smudge.json
 {
   "data": {
     "type": "novoatlas:single_image",

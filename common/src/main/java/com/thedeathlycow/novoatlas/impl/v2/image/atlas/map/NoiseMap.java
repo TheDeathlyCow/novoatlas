@@ -9,7 +9,9 @@ import com.thedeathlycow.novoatlas.impl.v2.math.CoordinateSpace;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Experimental
 public class NoiseMap extends AtlasMap<Float> {
     private static final int SCALING_FACTOR = 0xFFFF;
 
