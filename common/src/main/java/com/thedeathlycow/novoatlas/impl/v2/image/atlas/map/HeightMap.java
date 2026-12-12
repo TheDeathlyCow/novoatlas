@@ -21,7 +21,7 @@ public final class HeightMap implements ImageWithMeta {
                             .forGetter(i -> i.data)
             ).apply(instance, HeightMap::new)
     );
-    public static final Codec<Holder<HeightMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.HEIGHT_MAP, DIRECT_CODEC, false);
+    public static final Codec<Holder<HeightMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.HEIGHT_MAP, DIRECT_CODEC, true);
 
     private final ImageTransform transform;
     private final ImageSampler data;

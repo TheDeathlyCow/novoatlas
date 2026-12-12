@@ -40,7 +40,7 @@ public final class BiomeMap implements ImageWithMeta {
                             .forGetter(i -> i.strict)
             ).apply(instance, BiomeMap::new)
     );
-    public static final Codec<Holder<BiomeMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.BIOME_MAP, DIRECT_CODEC, false);
+    public static final Codec<Holder<BiomeMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.BIOME_MAP, DIRECT_CODEC, true);
 
     private final ImageTransform transform;
     private final ImageSampler data;
