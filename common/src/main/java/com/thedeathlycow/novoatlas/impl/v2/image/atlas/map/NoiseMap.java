@@ -11,8 +11,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
 
 public class NoiseMap extends AtlasMap<Float> {
-    //    noise is signed, so automatically subtract the middle value so gray is 0, black is -, white is +
-    private static final int MIDDLE_VALUE = 0b1000_0000_0000_0000;
+    private static final int SCALING_FACTOR = 0xFFFF;
 
     public static final Codec<NoiseMap> DIRECT_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
@@ -48,6 +47,8 @@ public class NoiseMap extends AtlasMap<Float> {
         );
         double height = transform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform));
 
+        height = height / SCALING_FACTOR;
+        height -= 0.5;
         return (float) (mergedTransform.getVerticalScaleValue() * height + mergedTransform.getStartingY());
     }
 }

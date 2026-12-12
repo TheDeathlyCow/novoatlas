@@ -142,6 +142,15 @@ public final class NovoAtlasNeoForge {
                     false,
                     Pack.Position.TOP
             );
+
+            event.addPackFinders(
+                    NovoAtlas.id("resourcepacks/noisemap-example"),
+                    PackType.SERVER_DATA,
+                    Component.literal("novoatlas/noisemap-example"),
+                    packSource,
+                    false,
+                    Pack.Position.TOP
+            );
         }
     }
 }
