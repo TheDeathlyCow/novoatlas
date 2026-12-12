@@ -47,7 +47,7 @@ public final class HeightMap implements ImageWithMeta {
                 this.data.height()
         );
 
-        double height = transform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform));
+        double height = mergedTransform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform));
 
         return (int) Math.round(mergedTransform.getVerticalScaleValue() * height + mergedTransform.getStartingY());
     }

@@ -81,7 +81,7 @@ public final class BiomeMap implements ImageWithMeta {
                 this.data.height()
         );
 
-        int color = this.data.getTruncated(xR, zR, this.transform);
+        int color = this.data.getTruncated(xR, zR, mergedTransform);
         return this.mapping.get().getBiome(color, strict, surfaceBiome != null ? surfaceBiome : this.defaultBiome);
     }
 
