@@ -1,8 +1,12 @@
 package com.thedeathlycow.novoatlas.impl.neoforge.v2;
 
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
+import com.thedeathlycow.novoatlas.impl.v2.gen.biome.BlendAtlasToRandomBiomeSource;
 import com.thedeathlycow.novoatlas.impl.v2.gen.biome.SimpleAtlasBasedBiomeSource;
+import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.BlendAtlasToRandomChunkGenerator;
 import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.SimpleAtlasBasedChunkGenerator;
+import com.thedeathlycow.novoatlas.impl.v2.gen.density.BlendFinalDensity;
+import com.thedeathlycow.novoatlas.impl.v2.gen.density.BlendSurfaceDensity;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
@@ -20,6 +24,7 @@ import com.thedeathlycow.novoatlas.impl.v2.image.sampler.SingleImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasBuiltinRegistries;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -73,15 +78,19 @@ public final class NovoAtlasNeoForge {
     private static void register(RegisterEvent event) {
         if (event.getRegistryKey() == Registries.CHUNK_GENERATOR) {
             event.register(Registries.CHUNK_GENERATOR, NovoAtlas.id("simple_atlas"), () -> SimpleAtlasBasedChunkGenerator.CODEC);
+            event.register(Registries.CHUNK_GENERATOR, NovoAtlas.expId("blend_atlas_to_random"), () -> BlendAtlasToRandomChunkGenerator.CODEC);
         }
 
         if (event.getRegistryKey() == Registries.BIOME_SOURCE) {
             event.register(Registries.BIOME_SOURCE, NovoAtlas.id("simple_atlas"), () -> SimpleAtlasBasedBiomeSource.CODEC);
+            event.register(Registries.BIOME_SOURCE, NovoAtlas.expId("blend_atlas_to_random"), () -> BlendAtlasToRandomBiomeSource.CODEC);
         }
 
         if (event.getRegistryKey() == Registries.DENSITY_FUNCTION_TYPE) {
             event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("lerp_heightmap"), () -> LerpHeightMap.CODEC);
             event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("get_direct_height"), () -> GetDirectHeight.CODEC);
+            event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.expId("blend_surface_density"), () -> BlendSurfaceDensity.CODEC);
+            event.register(Registries.DENSITY_FUNCTION_TYPE, NovoAtlas.expId("blend_final_density"), () -> BlendFinalDensity.CODEC);
         }
 
         if (event.getRegistryKey() == NovoAtlasRegistries.IMAGE_DATA_PROVIDER_TYPE) {

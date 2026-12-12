@@ -1,8 +1,12 @@
 package com.thedeathlycow.novoatlas.impl.fabric.v2;
 
 import com.thedeathlycow.novoatlas.impl.NovoAtlas;
+import com.thedeathlycow.novoatlas.impl.v2.gen.biome.BlendAtlasToRandomBiomeSource;
 import com.thedeathlycow.novoatlas.impl.v2.gen.biome.SimpleAtlasBasedBiomeSource;
+import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.BlendAtlasToRandomChunkGenerator;
 import com.thedeathlycow.novoatlas.impl.v2.gen.chunk.SimpleAtlasBasedChunkGenerator;
+import com.thedeathlycow.novoatlas.impl.v2.gen.density.BlendFinalDensity;
+import com.thedeathlycow.novoatlas.impl.v2.gen.density.BlendSurfaceDensity;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.GetDirectHeight;
 import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
@@ -42,8 +46,10 @@ public class NovoAtlasFabric implements ModInitializer {
         DynamicRegistries.register(NovoAtlasRegistries.ATLAS, Atlas.DIRECT_CODEC);
 
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, NovoAtlas.id("simple_atlas"), SimpleAtlasBasedChunkGenerator.CODEC);
+        Registry.register(BuiltInRegistries.CHUNK_GENERATOR, NovoAtlas.expId("blend_atlas_to_random"), BlendAtlasToRandomChunkGenerator.CODEC);
 
         Registry.register(BuiltInRegistries.BIOME_SOURCE, NovoAtlas.id("simple_atlas"), SimpleAtlasBasedBiomeSource.CODEC);
+        Registry.register(BuiltInRegistries.BIOME_SOURCE, NovoAtlas.expId("blend_atlas_to_random"), BlendAtlasToRandomBiomeSource.CODEC);
 
         Registry.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("grayscale_16_bit"), ImageDataProvider.Grayscale16Bit.CODEC);
         Registry.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("color_32_bit"), ImageDataProvider.Color32Bit.CODEC);
@@ -52,6 +58,8 @@ public class NovoAtlasFabric implements ModInitializer {
 
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("lerp_heightmap"), LerpHeightMap.CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("get_direct_height"), GetDirectHeight.CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, NovoAtlas.expId("blend_surface_density"), BlendSurfaceDensity.CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, NovoAtlas.expId("blend_final_density"), BlendFinalDensity.CODEC);
 
         Registry.register(NovoAtlasBuiltinRegistries.INTERPOLATOR_TYPE, NovoAtlas.id("nearest_neighbor"), NearestNeighbour.CODEC);
         Registry.register(NovoAtlasBuiltinRegistries.INTERPOLATOR_TYPE, NovoAtlas.id("bilinear"), Bilinear.CODEC);
