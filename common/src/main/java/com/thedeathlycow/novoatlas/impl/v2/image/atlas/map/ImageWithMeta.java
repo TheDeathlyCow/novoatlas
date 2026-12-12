@@ -25,8 +25,8 @@ public sealed interface ImageWithMeta permits BiomeMap, HeightMap {
         final int width = this.data().width();
         final int height = this.data().height();
         final float horizontalScale = mergedTransform.getHorizontalScaleValue();
-        final double offsetX = mergedTransform.getRelativeOffsetX();
-        final double offsetZ = mergedTransform.getRelativeOffsetZ();
+        final double offsetX = mergedTransform.getOffsetX();
+        final double offsetZ = mergedTransform.getOffsetZ();
 
         return new Bounds(
                 Mth.floor(CoordinateSpace.indexToCoord(0, horizontalScale, offsetX, width)),

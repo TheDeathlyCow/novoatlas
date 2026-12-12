@@ -1,10 +1,7 @@
 {
     "transform": {
-        "offset": {
-            "absolute_y": 0,
-            "relative_x": 0,
-            "relative_z": 0
-        },
+        "center_offset": [0, 0],
+        "starting_y": 0,
         "scaling": {
             "vertical_scale": 1,
             "horizontal_scale": {

@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 public final class BiomeMap implements ImageWithMeta {
     public static final Codec<BiomeMap> DIRECT_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
-                    ImageTransform.CODEC
+                    ImageTransform.HORIZONTAL_CODEC
                             .optionalFieldOf("transform", ImageTransform.DEFAULT)
                             .forGetter(i -> i.transform),
                     ImageSampler.BASE_CODEC
@@ -71,13 +71,13 @@ public final class BiomeMap implements ImageWithMeta {
         double xR = CoordinateSpace.coordToIndexWithAlpha(
                 quartX,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetZ(),
+                mergedTransform.getOffsetZ(),
                 this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(
                 quartZ,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetZ(),
+                mergedTransform.getOffsetZ(),
                 this.data.height()
         );
 

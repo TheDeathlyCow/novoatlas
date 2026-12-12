@@ -37,13 +37,13 @@ public final class HeightMap implements ImageWithMeta {
         double xR = CoordinateSpace.coordToIndexWithAlpha(
                 coordX,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetZ(),
+                mergedTransform.getOffsetZ(),
                 this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(
                 coordZ,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetZ(),
+                mergedTransform.getOffsetZ(),
                 this.data.height()
         );
 
