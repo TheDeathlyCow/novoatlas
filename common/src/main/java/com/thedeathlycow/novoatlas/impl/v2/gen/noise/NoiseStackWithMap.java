@@ -29,7 +29,7 @@ public class NoiseStackWithMap extends NoiseStack {
 
     @Override
     public float get(final double x, final double y, final double z) {
-        if (map.isBlockInsideImage((int) x, (int) z)) {
+        if (map.isInsideMap((int) x, (int) z)) {
             return map.getValue((int) x, (int) z, this.transform);
         }
         float value = 0.0F;
@@ -98,7 +98,7 @@ public class NoiseStackWithMap extends NoiseStack {
 
         @Override
         public float get(final double x, final double y, final double z) {
-            if (map.isBlockInsideImage((int) x, (int) z)) {
+            if (map.isInsideMap((int) x, (int) z)) {
                 return map.getValue((int) x, (int) z, this.transform);
             }
 
@@ -128,7 +128,7 @@ public class NoiseStackWithMap extends NoiseStack {
 
         @Override
         public float get(final double x, final double y, final double z) {
-            if (map.isBlockInsideImage((int) x, (int) z)) {
+            if (map.isInsideMap((int) x, (int) z)) {
                 return map.getValue((int) x, (int) z, this.transform);
             }
 

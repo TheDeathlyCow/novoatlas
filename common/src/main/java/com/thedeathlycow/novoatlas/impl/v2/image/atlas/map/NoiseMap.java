@@ -12,7 +12,7 @@ import net.minecraft.core.registries.codec.RegistryFileCodec;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.Experimental
-public class NoiseMap extends AtlasMap<Float> {
+public final class NoiseMap implements ImageWithMeta {
     private static final int SCALING_FACTOR = 0xFFFF;
 
     public static final Codec<NoiseMap> DIRECT_CODEC = RecordCodecBuilder.create(
@@ -26,10 +26,14 @@ public class NoiseMap extends AtlasMap<Float> {
             ).apply(instance, NoiseMap::new)
     );
 
+    private final ImageTransform transform;
+    private final ImageSampler data;
+    private Bounds bounds = null;
+
     public static final Codec<Holder<NoiseMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.NOISE_MAP, DIRECT_CODEC, false);
 
-    public NoiseMap(ImageTransform transform, ImageSampler sampler) {
-        super(transform, sampler);
+    public NoiseMap(ImageTransform transform, ImageSampler data) {
+        this.transform = transform; this.data = data;
     }
 
     public float getValue(int coordX, int coordZ, ImageTransform baseTransform) {
@@ -52,5 +56,22 @@ public class NoiseMap extends AtlasMap<Float> {
         height = height / SCALING_FACTOR;
         height -= 0.5;
         return (float) (mergedTransform.getVerticalScaleValue() * height + mergedTransform.getStartingY());
+    }
+
+    @Override
+    public ImageTransform transform() {
+        return this.transform;
+    }
+
+    @Override
+    public ImageSampler data() {
+        return this.data;
+    }
+
+    public boolean isInsideMap(int blockX, int blockZ) {
+        if (this.bounds == null) {
+            this.bounds = this.computeBounds(ImageTransform.DEFAULT);
+        }
+        return this.bounds.isInsideMap(blockX, blockZ);
     }
 }
