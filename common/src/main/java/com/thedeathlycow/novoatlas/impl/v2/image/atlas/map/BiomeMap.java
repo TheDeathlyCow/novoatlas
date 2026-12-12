@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
-public final class BiomeMap {
+public final class BiomeMap implements ImageWithMeta {
     public static final Codec<BiomeMap> DIRECT_CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     ImageTransform.CODEC
@@ -87,5 +87,15 @@ public final class BiomeMap {
 
     public Stream<Holder<Biome>> collectPossibleBiomes() {
         return this.mapping.get().collectPossibleBiomes();
+    }
+
+    @Override
+    public ImageTransform transform() {
+        return this.transform;
+    }
+
+    @Override
+    public ImageSampler data() {
+        return this.data;
     }
 }
