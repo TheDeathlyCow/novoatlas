@@ -19,10 +19,6 @@ public interface Interpolator {
             );
 
     interface Context {
-        ImageSampler sampler();
-
-        ImageTransform transform();
-
         int getTruncated(double pixelXR, double pixelZR);
 
         int getWrappedPixelValue(int pixelX, int pixelZ);
