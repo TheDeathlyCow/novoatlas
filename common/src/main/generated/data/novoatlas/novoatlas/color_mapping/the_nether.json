@@ -1,0 +1,9 @@
+{
+  "biomes": {
+    "#0c8a75": "minecraft:warped_forest",
+    "#3d2812": "minecraft:soul_sand_valley",
+    "#4a3f39": "minecraft:basalt_deltas",
+    "#800836": "minecraft:crimson_forest",
+    "#ff0000": "minecraft:nether_wastes"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "biomes": {
+    "#322840": "minecraft:the_end",
+    "#4f4f41": "minecraft:end_barrens",
+    "#9c9e4a": "minecraft:small_end_islands",
+    "#b81ac7": "minecraft:end_highlands",
+    "#fdffa3": "minecraft:end_midlands"
+  }
+}
