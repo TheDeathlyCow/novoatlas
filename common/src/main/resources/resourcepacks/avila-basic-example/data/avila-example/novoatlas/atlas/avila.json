@@ -6,7 +6,9 @@
             "vertical_scale": 1,
             "horizontal_scale": {
                 "value": 1,
-                "interpolation": "novoatlas:nearest_neighbor"
+                "interpolation": {
+                    "type": "novoatlas:nearest_neighbor"
+                }
             }
         },
         "image_wrapping": "clamp_to_edge"
