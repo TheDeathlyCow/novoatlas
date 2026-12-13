@@ -67,8 +67,8 @@ public record GetHeightFromMapDensityFunction(
             int index = 0;
             HeightMapImage heightmap = mapInfo.getHeightMap();
 
-            for (int z = 0; z < volume.sizeZ(); z++) {
-                for (int x = 0; x < volume.sizeX(); x++) {
+            for (int x = 0; x < volume.sizeX(); x++) {
+                for (int z = 0; z < volume.sizeZ(); z++) {
                     final int elevation = heightmap.sample(volume.blockX(x), volume.blockZ(z), mapInfo);
                     final float density = Math.clamp(elevation, this.minValue, this.maxValue);
 

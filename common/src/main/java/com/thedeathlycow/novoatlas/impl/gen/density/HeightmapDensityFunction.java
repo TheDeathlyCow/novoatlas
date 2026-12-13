@@ -60,8 +60,8 @@ public record HeightmapDensityFunction(
             int index = 0;
             HeightMapImage heightmap = mapInfo.getHeightMap();
 
-            for (int z = 0; z < volume.sizeZ(); z++) {
-                for (int x = 0; x < volume.sizeX(); x++) {
+            for (int x = 0; x < volume.sizeX(); x++) {
+                for (int z = 0; z < volume.sizeZ(); z++) {
                     final float elevation = heightmap.sample(volume.blockX(x), volume.blockZ(z), mapInfo);
 
                     for (int y = 0; y < volume.sizeY(); y++) {
