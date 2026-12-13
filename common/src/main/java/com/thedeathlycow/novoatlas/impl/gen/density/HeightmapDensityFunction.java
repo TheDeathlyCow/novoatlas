@@ -7,7 +7,6 @@ import com.thedeathlycow.novoatlas.impl.image.HeightMapImage;
 import com.thedeathlycow.novoatlas.impl.image.MapInfo;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Interval;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.densityfunction.*;
 import org.jspecify.annotations.NonNull;
 
@@ -66,7 +65,7 @@ public record HeightmapDensityFunction(
                     final float elevation = heightmap.sample(volume.blockX(x), volume.blockZ(z), mapInfo);
 
                     for (int y = 0; y < volume.sizeY(); y++) {
-                        float yOffset = Mth.clamp(elevation - volume.blockY(y), -transitionRange, transitionRange);
+                        float yOffset = Math.clamp(elevation - volume.blockY(y), -transitionRange, transitionRange);
                         float density = yOffset / transitionRange;
                         outputBuffer.set(index, density);
 
@@ -79,7 +78,7 @@ public record HeightmapDensityFunction(
         @Override
         public float sampleValue(SamplerContext context, int blockX, int blockY, int blockZ) {
             float elevation = mapInfo.getHeightMapElevation(blockX, blockZ);
-            float yOffset = Mth.clamp(elevation - blockY, -transitionRange, transitionRange);
+            float yOffset = Math.clamp(elevation - blockY, -transitionRange, transitionRange);
             return yOffset / transitionRange;
         }
     }

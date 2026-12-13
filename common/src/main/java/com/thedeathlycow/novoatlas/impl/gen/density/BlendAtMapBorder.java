@@ -107,7 +107,7 @@ public record BlendAtMapBorder(
 
                         for (int y = 0; y < volume.sizeY(); y++) {
                             float height = outputBuffer.get(index) + 8;
-                            float yOffset = Mth.clamp(height - volume.blockY(y), -5, 5);
+                            float yOffset = Math.clamp(height - volume.blockY(y), -5, 5);
                             float heightDensity = yOffset / 5;
 
                             float outsideValue = outsideBuffer.get(index);
@@ -126,7 +126,7 @@ public record BlendAtMapBorder(
         @Override
         public float sampleBlendedValue(SamplerContext context, int blockX, int blockY, int blockZ, float alpha) {
             float elevation = this.preliminaryHeight.sampleValue(context, blockX, blockY, blockZ) + 8;
-            float yOffset = Mth.clamp(elevation - blockY, -5, 5);
+            float yOffset = Math.clamp(elevation - blockY, -5, 5);
             float heightDensity = yOffset / 5;
 
             float inside = insideMap.sampleValue(context, blockX, blockY, blockZ);

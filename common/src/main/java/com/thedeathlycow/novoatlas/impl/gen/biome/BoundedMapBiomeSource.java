@@ -12,9 +12,9 @@ import net.minecraft.data.worldgen.NoiseData;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import net.minecraft.world.level.levelgen.synth.Noise;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -95,9 +95,9 @@ public class BoundedMapBiomeSource extends BiomeSource {
     }
 
     @Override
-    public BiomeResolver createResolver(Climate.Sampler sampler) {
-        BiomeResolver insideMapResolver = this.mapInfo.value().createBiomeResolver(this.defaultBiome);
-        BiomeResolver outsideMapResolver = this.outsideMap.createResolver(sampler);
+    public NoiseBiomeResolver createResolver(Climate.Sampler sampler) {
+        NoiseBiomeResolver insideMapResolver = this.mapInfo.value().createBiomeResolver(this.defaultBiome);
+        NoiseBiomeResolver outsideMapResolver = this.outsideMap.createResolver(sampler);
         return new BlendedBiomeResolver(
                 this.mapInfo.value(),
                 this.defaultBiome,
@@ -131,11 +131,11 @@ public class BoundedMapBiomeSource extends BiomeSource {
     private record BlendedBiomeResolver(
             MapInfo mapInfo,
             Holder<Biome> defaultBiome,
-            BiomeResolver insideMapResolver,
-            BiomeResolver outsideMapResolver,
+            NoiseBiomeResolver insideMapResolver,
+            NoiseBiomeResolver outsideMapResolver,
             float blendDistance,
             Noise blendNoise
-    ) implements BiomeResolver {
+    ) implements NoiseBiomeResolver {
         @Override
         public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
             BiomeMapImage surfaceBiomes = this.mapInfo.getSurfaceBiomeMap();
@@ -154,7 +154,7 @@ public class BoundedMapBiomeSource extends BiomeSource {
 
             alpha = Blending.smoothstep(0f, 1f, alpha);
 
-            float noise = Mth.clamp(this.generateNoise(quartX, quartZ, 0.25f, 0.15f), 0f, 1f);
+            float noise = Math.clamp(this.generateNoise(quartX, quartZ, 0.25f, 0.15f), 0f, 1f);
 
             if (noise < alpha) {
                 return this.outsideMapResolver.getNoiseBiome(quartX, quartY, quartZ);

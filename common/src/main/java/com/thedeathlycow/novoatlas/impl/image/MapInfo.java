@@ -12,7 +12,7 @@ import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2f;
@@ -86,11 +86,11 @@ public record MapInfo(
         return lookupBiomeMap(this.surfaceBiomes.getMap());
     }
 
-    public BiomeResolver createBiomeResolver(Holder<Biome> defaultBiome) {
+    public NoiseBiomeResolver createBiomeResolver(Holder<Biome> defaultBiome) {
         return this.createBiomeResolver(defaultBiome, QuartPos::toBlock);
     }
 
-    public BiomeResolver createBiomeResolver(Holder<Biome> defaultBiome, QuartPosConverter converter) {
+    public NoiseBiomeResolver createBiomeResolver(Holder<Biome> defaultBiome, QuartPosConverter converter) {
         if (this.caveBiomes.isPresent()) {
             return (quartX, quartY, quartZ) -> {
                 return this.getBiomeWithCaves(quartX, quartY, quartZ, converter, defaultBiome);

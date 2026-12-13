@@ -7,9 +7,9 @@ import com.thedeathlycow.novoatlas.impl.image.biome.provider.LayeredMapBiomeProv
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -63,8 +63,8 @@ public class ColorMapBiomeSource extends BiomeSource {
     }
 
     @Override
-    public BiomeResolver createResolver(Climate.Sampler sampler) {
-        BiomeResolver resolver = this.mapInfo.value().createBiomeResolver(this.defaultBiome, quart -> quart);
+    public NoiseBiomeResolver createResolver(Climate.Sampler sampler) {
+        NoiseBiomeResolver resolver = this.mapInfo.value().createBiomeResolver(this.defaultBiome, quart -> quart);
 
         return (quartX, quartY, quartZ) -> {
             int x = QuartPos.toBlock(quartX);

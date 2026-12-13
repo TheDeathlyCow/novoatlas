@@ -20,7 +20,7 @@ public abstract class MapImage {
         int maxZ = this.maxBlockZ(info);
 
         Vector2i p = new Vector2i(x, z);
-        Vector2i clampedEdgePoint = new Vector2i(Mth.clamp(p.x(), minX, maxX), Mth.clamp(p.y(), minZ, maxZ));
+        Vector2i clampedEdgePoint = new Vector2i(Math.clamp(p.x(), minX, maxX), Math.clamp(p.y(), minZ, maxZ));
 
         return p.distance(clampedEdgePoint);
     }

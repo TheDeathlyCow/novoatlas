@@ -9,16 +9,17 @@ import com.thedeathlycow.novoatlas.mixin.accessor.NoiseBasedChunkGeneratorAccess
 import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.WorldGenRegion;
-import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.CarvingMask;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
-import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -57,9 +58,12 @@ public abstract class ImageBasedChunkGenerator extends NoiseBasedChunkGenerator 
     }
 
     @Override
-    protected final void generateCarvers(final ChunkAccess chunk, final Blender blender, final NoiseChunk noiseChunk, final RandomState randomState, final BiomeManager biomeManager, final @Nullable WorldGenRegion carverBiomeRegion, final MaterialRule materialRule) {
+    @Nullable
+    protected CarvingMask generateCarvingMask(final ChunkAccess chunk, final Blender blender, final RandomState randomState, final @Nullable WorldGenRegion carverBiomeRegion, final NoiseBiomeResolver noiseBiomeResolver, final LevelHeightAccessor heightAccessor, final VerticalAnchor.Context verticalAnchorContext) {
         if (this.enableCarvers) {
-            super.generateCarvers(chunk, blender, noiseChunk, randomState, biomeManager, carverBiomeRegion, materialRule);
+            return super.generateCarvingMask(chunk, blender, randomState, carverBiomeRegion, noiseBiomeResolver, heightAccessor, verticalAnchorContext);
+        } else {
+            return null;
         }
     }
 
@@ -119,7 +123,6 @@ public abstract class ImageBasedChunkGenerator extends NoiseBasedChunkGenerator 
 
         NoiseGeneratorSettings fixedSettings = new NoiseGeneratorSettings(
                 baseSettings.noiseSettings(),
-                baseSettings.defaultBlock(),
                 baseSettings.defaultFluid(),
                 fixedNoiseRouter,
                 baseSettings.materialRule(),
