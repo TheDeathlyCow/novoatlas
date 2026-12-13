@@ -11,8 +11,8 @@ import org.jspecify.annotations.NonNull;
 ///
 /// Images may use arbitrary coordinate spaces for sampling (e.g., in blocks or in biome quarts), and may require
 /// additional data to do their sampling. So, this interface does not provide a common sampling method. Instead, it is
-/// sealed and permits only [BiomeMap] and [HeightMap] to implement it.
-public sealed interface ImageWithMeta permits BiomeMap, HeightMap {
+/// sealed and permits only [BiomeMap], [NoiseMap], and [HeightMap] to implement it.
+public sealed interface ImageWithMeta permits BiomeMap, HeightMap, NoiseMap {
     ImageTransform transform();
 
     ImageSampler data();

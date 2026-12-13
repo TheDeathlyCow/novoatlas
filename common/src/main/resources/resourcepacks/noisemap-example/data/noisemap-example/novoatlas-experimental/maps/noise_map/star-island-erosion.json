@@ -1,0 +1,24 @@
+{
+  "transform": {
+    "center_offset": {
+      "x": 0,
+      "z": 0
+    },
+    "starting_y": 0,
+    "scaling": {
+      "vertical_scale": 0.75,
+      "horizontal_scale": {
+        "value": 0.125,
+        "interpolation": {
+          "type": "novoatlas:nearest_neighbor"
+        }
+      }
+    },
+    "image_wrapping": "clamp_to_edge"
+  },
+  "data": {
+    "type": "novoatlas:single_image",
+    "loader": "novoatlas:grayscale",
+    "image_id": "noisemap-example:star-island-erosion"
+  }
+}
