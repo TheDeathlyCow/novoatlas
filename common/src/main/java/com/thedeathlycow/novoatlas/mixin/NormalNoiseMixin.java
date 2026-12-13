@@ -30,11 +30,7 @@ public class NormalNoiseMixin implements NoiseWithImage {
 
     @WrapOperation(method = "create", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/synth/NoiseStack;builder()Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Builder;"))
     public NoiseStack.Builder useNovoAtlasBuilder(Operation<NoiseStack.Builder> original) {
-        if (this.noiseMap.isPresent()) {
-            return NoiseStackWithMap.builder(this.noiseMap, this.transform);
-        } else {
-            return original.call();
-        }
+        return this.noiseMap.map(noiseMapHolder -> NoiseStackWithMap.builder(noiseMapHolder, this.transform)).orElseGet(original::call);
     }
 
 //    thanks apollo :)

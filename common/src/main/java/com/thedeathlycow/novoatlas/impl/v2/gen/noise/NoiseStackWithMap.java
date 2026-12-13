@@ -44,12 +44,8 @@ public class NoiseStackWithMap extends NoiseStack {
     }
 
 
-    public static NoiseStack.Builder builder(Optional<Holder<NoiseMap>> map, ImageTransform transform) {
-        if (map.isPresent()) {
-            return new NoiseStackWithMap.Builder(map.get().value(), transform);
-        } else {
-            return NoiseStack.builder();
-        }
+    public static NoiseStack.Builder builder(Holder<NoiseMap> map, ImageTransform transform) {
+            return new NoiseStackWithMap.Builder(map.value(), transform);
     }
 
     public static class Builder extends NoiseStack.Builder {

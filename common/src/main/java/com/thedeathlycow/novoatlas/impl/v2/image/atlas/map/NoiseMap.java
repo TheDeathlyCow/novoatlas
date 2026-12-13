@@ -1,5 +1,7 @@
 package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map;
 
+import com.google.common.base.Supplier;
+import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Interpolator;
@@ -28,12 +30,13 @@ public final class NoiseMap implements ImageWithMeta {
 
     private final ImageTransform transform;
     private final ImageSampler data;
-    private Bounds bounds = null;
+    private Supplier<Bounds> bounds = null;
 
     public static final Codec<Holder<NoiseMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.NOISE_MAP, DIRECT_CODEC, true);
 
     public NoiseMap(ImageTransform transform, ImageSampler data) {
         this.transform = transform; this.data = data;
+        this.bounds = Suppliers.memoize(() -> this.computeBounds(ImageTransform.DEFAULT));
     }
 
     public float getValue(int coordX, int coordZ, ImageTransform baseTransform) {
@@ -69,9 +72,6 @@ public final class NoiseMap implements ImageWithMeta {
     }
 
     public boolean isInsideMap(int blockX, int blockZ) {
-        if (this.bounds == null) {
-            this.bounds = this.computeBounds(ImageTransform.DEFAULT);
-        }
-        return this.bounds.isInsideMap(blockX, blockZ);
+        return this.bounds.get().isInsideMap(blockX, blockZ);
     }
 }
