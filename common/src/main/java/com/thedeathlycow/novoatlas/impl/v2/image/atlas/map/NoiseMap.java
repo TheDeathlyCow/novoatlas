@@ -30,7 +30,7 @@ public final class NoiseMap implements ImageWithMeta {
     private final ImageSampler data;
     private Bounds bounds = null;
 
-    public static final Codec<Holder<NoiseMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.NOISE_MAP, DIRECT_CODEC, false);
+    public static final Codec<Holder<NoiseMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.NOISE_MAP, DIRECT_CODEC, true);
 
     public NoiseMap(ImageTransform transform, ImageSampler data) {
         this.transform = transform; this.data = data;

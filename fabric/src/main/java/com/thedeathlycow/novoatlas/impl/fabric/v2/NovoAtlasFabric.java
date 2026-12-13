@@ -68,6 +68,7 @@ public class NovoAtlasFabric implements ModInitializer {
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-blend-to-random-example"), mod, activation);
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-cave-biome-example"), mod, activation);
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-no-caves-example"), mod, activation);
+//        Since NoiseMaps are an advanced feature, don't enable the example pack by default (plus, it would fuck with normal worlds)
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("noisemap-example"), mod, PackActivationType.NORMAL);
 
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(NovoAtlasRegistries.GRAYSCALE_IMAGES.identifier(), ResourceIndex.GRAYSCALE_IMAGES);

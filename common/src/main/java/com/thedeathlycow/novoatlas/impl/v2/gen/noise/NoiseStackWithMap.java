@@ -3,6 +3,7 @@ package com.thedeathlycow.novoatlas.impl.v2.gen.noise;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.NoiseMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import net.minecraft.core.Holder;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.densityfunction.DensityBuffer;
 import net.minecraft.world.level.levelgen.densityfunction.DensityVolume;
 import net.minecraft.world.level.levelgen.synth.Noise;
@@ -29,8 +30,8 @@ public class NoiseStackWithMap extends NoiseStack {
 
     @Override
     public float get(final double x, final double y, final double z) {
-        if (map.isInsideMap((int) x, (int) z)) {
-            return map.getValue((int) x, (int) z, this.transform);
+        if (map.isInsideMap(Mth.floor(x), Mth.floor(z))) {
+            return map.getValue(Mth.floor(x), Mth.floor(z), this.transform);
         }
         float value = 0.0F;
 
@@ -98,8 +99,8 @@ public class NoiseStackWithMap extends NoiseStack {
 
         @Override
         public float get(final double x, final double y, final double z) {
-            if (map.isInsideMap((int) x, (int) z)) {
-                return map.getValue((int) x, (int) z, this.transform);
+            if (map.isInsideMap(Mth.floor(x), Mth.floor(z))) {
+                return map.getValue(Mth.floor(x), Mth.floor(z), this.transform);
             }
 
             float value = 0.0F;
@@ -128,8 +129,8 @@ public class NoiseStackWithMap extends NoiseStack {
 
         @Override
         public float get(final double x, final double y, final double z) {
-            if (map.isInsideMap((int) x, (int) z)) {
-                return map.getValue((int) x, (int) z, this.transform);
+            if (map.isInsideMap(Mth.floor(x), Mth.floor(z))) {
+                return map.getValue(Mth.floor(x), Mth.floor(z), this.transform);
             }
 
             float value = 0.0F;

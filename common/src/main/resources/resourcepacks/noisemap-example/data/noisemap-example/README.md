@@ -1,6 +1,7 @@
 # Noise Map Example Pack
 
-**Disclaimer: Noise maps are an experimental feature. The API is subject to change.**
+> [!WARNING]
+> Noise maps are an experimental feature. The API is subject to change.**
 
 This is an advanced example datapack for NovoAtlas using `noise_map`s. With `noise_map`s, you can use an image to overwrite
 any vanilla or modded `minecraft:noise`  object. This allows you to guide world generation in a much gentler way than
@@ -17,7 +18,7 @@ The most straightforward noises you can override are the `minecraft:temperature`
 
 Overwriting a noise with NovoAtlas in your datapack is fairly simple. All you have to do is create a file in your datapack at the same location as the noise you want to overwrite. For example, to overwrite `minecraft:continentalness` with a map, simply create a file called `continentalness.json` at the right place in your datapack. Then, add the `novoatlas:map` key to the end of the JSON object, and point to a noise map JSON object, which itself points to a 16-bit grayscale image, just like `height_map`s.
 
-```json
+```jsonc
 // noisemap-example/data/minecraft/worldgen/noise/continentalness.json
 {
   "amplitude_modifiers": [
