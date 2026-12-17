@@ -71,7 +71,7 @@ public final class BiomeMap implements ImageWithMeta {
         double xR = CoordinateSpace.coordToIndexWithAlpha(
                 quartX,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getOffsetZ(),
+                mergedTransform.getOffsetX(),
                 this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(

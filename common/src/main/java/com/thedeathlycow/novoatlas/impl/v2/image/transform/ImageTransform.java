@@ -39,7 +39,7 @@ public record ImageTransform(
 
     public static final Codec<ImageTransform> HORIZONTAL_CODEC = CODEC.validate(transform -> {
         if (transform.startingY != 0) {
-            return DataResult.error(() -> "Horizontal-only transform uses startingY (biome maps cant use startingY)");
+            return DataResult.error(() -> "Horizontal-only transform uses non-zero starting_y (biome maps cant use starting_y)");
         } else {
             return DataResult.success(transform);
         }
