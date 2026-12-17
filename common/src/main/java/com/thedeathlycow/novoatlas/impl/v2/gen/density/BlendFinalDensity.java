@@ -3,6 +3,7 @@ package com.thedeathlycow.novoatlas.impl.v2.gen.density;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.ImageWithMeta;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import com.thedeathlycow.novoatlas.impl.v2.math.Blending;
 import net.minecraft.core.Holder;
@@ -89,9 +90,8 @@ public record BlendFinalDensity(
             float blendDistance
     ) implements BlendedSampler {
         @Override
-        public void sampleBlendedVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
+        public void sampleBlendedVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume, ImageWithMeta.Bounds bounds) {
             this.preliminaryHeight.sampleVolume(context, outputBuffer, volume);
-            HeightMap.Bounds bounds = this.heightMap.computeBounds(this.transform);
 
             try (
                     ScopedDensityBuffer insideBuffer = context.acquireBuffer(volume);
@@ -129,7 +129,7 @@ public record BlendFinalDensity(
         }
 
         @Override
-        public float sampleBlendedValue(SamplerContext context, int blockX, int blockY, int blockZ, float alpha) {
+        public float sampleBlendedValue(SamplerContext context, int blockX, int blockY, int blockZ, float alpha, ImageWithMeta.Bounds bounds) {
             float elevation = this.preliminaryHeight.sampleValue(context, blockX, blockY, blockZ) + 8;
             float yOffset = Mth.clamp(elevation - blockY, -5, 5);
             float heightDensity = yOffset / 5;

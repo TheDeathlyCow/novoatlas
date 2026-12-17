@@ -23,19 +23,21 @@ public interface BlendedSampler extends DensitySampler {
 
     @Override
     default void sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
+        ImageWithMeta.Bounds bounds = this.heightMap().computeBounds(this.transform());
+
         // if the volume does not overlap the transition area then just use the outside map function
         // this includes the inside of the map!
-        if (!this.volumeOverlapsHeightMap(volume, Mth.ceil(this.blendDistance()))) {
+        if (!this.volumeOverlapsHeightMap(volume, Mth.ceil(this.blendDistance()), bounds)) {
             this.outsideMap().sampleVolume(context, outputBuffer, volume);
             return;
         }
         // if the volume is entirely contained in the interior image then just use the inside map function
-        if (this.volumeInsideHeightMap(volume)) {
+        if (this.volumeInsideHeightMap(volume, bounds)) {
             this.insideMap().sampleVolume(context, outputBuffer, volume);
             return;
         }
 
-        this.sampleBlendedVolume(context, outputBuffer, volume);
+        this.sampleBlendedVolume(context, outputBuffer, volume, bounds);
     }
 
     @Override
@@ -51,24 +53,21 @@ public interface BlendedSampler extends DensitySampler {
             return this.insideMap().sampleValue(context, blockX, blockY, blockZ);
         }
 
-        return this.sampleBlendedValue(context, blockX, blockY, blockZ, alpha);
+        return this.sampleBlendedValue(context, blockX, blockY, blockZ, alpha, bounds);
     }
 
-    void sampleBlendedVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume);
+    void sampleBlendedVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume, ImageWithMeta.Bounds bounds);
 
-    float sampleBlendedValue(SamplerContext context, int blockX, int blockY, int blockZ, float alpha);
+    float sampleBlendedValue(SamplerContext context, int blockX, int blockY, int blockZ, float alpha, ImageWithMeta.Bounds bounds);
 
-    private boolean volumeOverlapsHeightMap(DensityVolume volume, int buffer) {
-        ImageWithMeta.Bounds bounds = this.heightMap().computeBounds(this.transform());
-
+    private boolean volumeOverlapsHeightMap(DensityVolume volume, int buffer, ImageWithMeta.Bounds bounds) {
         return volume.minBlockX() <= bounds.maxCoordX() + buffer
                 && volume.maxBlockX() >= bounds.minCoordX() - buffer
                 && volume.minBlockZ() <= bounds.maxCoordZ() + buffer
                 && volume.maxBlockZ() >= bounds.minCoordZ() - buffer;
     }
 
-    private boolean volumeInsideHeightMap(DensityVolume volume) {
-        HeightMap.Bounds bounds = this.heightMap().computeBounds(this.transform());
+    private boolean volumeInsideHeightMap(DensityVolume volume, ImageWithMeta.Bounds bounds) {
         return volume.minBlockX() >= bounds.minCoordX()
                 && volume.maxBlockX() <= bounds.maxCoordX()
                 && volume.minBlockZ() >= bounds.minCoordZ()
