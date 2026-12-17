@@ -87,16 +87,16 @@ public abstract class AtlasBasedChunkGenerator extends NoiseBasedChunkGenerator 
         };
     }
 
-    static DensityFunction createPatchedPreliminaryDensity(final Holder<Atlas> atlas, final NoiseSettings noiseSettings) {
+    static DensityFunction createPatchedPreliminaryDensity(final Atlas atlas, final NoiseSettings noiseSettings) {
         final int minY = noiseSettings.minY();
         final int maxY = minY + noiseSettings.height();
-        return new GetDirectHeight(atlas.value().heightMap(), atlas.value().transform(), -8, minY, maxY);
+        return new GetDirectHeight(atlas.heightMap(), atlas.transform(), -8, minY, maxY);
     }
 
-    static DensityFunction createPatchedFinalDensity(final Holder<Atlas> atlas, final DensityFunction undergroundDensityFunction) {
+    static DensityFunction createPatchedFinalDensity(final Atlas atlas, final DensityFunction undergroundDensityFunction) {
         return DensityFunctions.add(
                 DensityFunctions.min(
-                        new LerpHeightMap(atlas.value().heightMap(), atlas.value().transform(), 128),
+                        new LerpHeightMap(atlas.heightMap(), atlas.transform(), 128),
                         undergroundDensityFunction
                 ),
                 DensityFunctions.beardifier()

@@ -6,6 +6,7 @@ import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.BiomeMapLayer;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
+import com.thedeathlycow.novoatlas.impl.v2.math.CoordinateSpace;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -74,6 +75,14 @@ public final class Atlas {
         }
     }
 
+    public boolean isBlockInsideFluidHeightMap(int blockX, int blockZ) {
+        if (this.fluidHeightMap.isPresent()) {
+            return this.fluidHeightMap.orElseThrow().value().computeBounds(this.transform).isInsideMap(blockX, blockZ);
+        } else {
+            return false;
+        }
+    }
+
     public BiomeResolver createBiomeResolver() {
         if (this.caveBiomes.isEmpty()) {
             return (quartX, _, quartZ) -> this.getSurfaceBiome(quartX, quartZ);
@@ -84,6 +93,14 @@ public final class Atlas {
 
     public Holder<HeightMap> heightMap() {
         return heightMap;
+    }
+
+    public Holder<BiomeMap> surfaceBiomeMap() {
+        return surfaceBiomeMap;
+    }
+
+    public List<BiomeMapLayer> caveBiomes() {
+        return caveBiomes;
     }
 
     public ImageTransform transform() {

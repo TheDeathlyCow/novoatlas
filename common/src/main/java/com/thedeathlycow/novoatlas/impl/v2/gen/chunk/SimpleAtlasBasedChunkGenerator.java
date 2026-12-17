@@ -43,7 +43,7 @@ public class SimpleAtlasBasedChunkGenerator extends AtlasBasedChunkGenerator {
     ) {
         super(
                 biomeSource,
-                applyHeightMapToDensityFunctions(baseGeneratorSettings.value(), atlas, undergroundDensityFunction),
+                applyHeightMapToDensityFunctions(baseGeneratorSettings.value(), atlas.value(), undergroundDensityFunction),
                 baseGeneratorSettings,
                 atlas,
                 undergroundDensityFunction,
@@ -53,7 +53,7 @@ public class SimpleAtlasBasedChunkGenerator extends AtlasBasedChunkGenerator {
 
     private static Holder<NoiseGeneratorSettings> applyHeightMapToDensityFunctions(
             final NoiseGeneratorSettings baseSettings,
-            final Holder<Atlas> atlas,
+            final Atlas atlas,
             final DensityFunction undergroundDensityFunction
     ) {
         final NoiseRouter baseNoiseRouter = baseSettings.noiseRouter();
