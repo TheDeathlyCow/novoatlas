@@ -1,4 +1,5 @@
 {
+    "transform": {},
     "data": {
         "type": "novoatlas:single_image",
         "loader": "novoatlas:grayscale",

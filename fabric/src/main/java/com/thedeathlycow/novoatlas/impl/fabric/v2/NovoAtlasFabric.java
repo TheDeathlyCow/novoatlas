@@ -12,6 +12,7 @@ import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.NoiseMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bicubic;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bilinear;
@@ -41,6 +42,7 @@ public class NovoAtlasFabric implements ModInitializer {
 
         DynamicRegistries.register(NovoAtlasRegistries.IMAGE_LOADER, ImageLoader.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.HEIGHT_MAP, HeightMap.DIRECT_CODEC);
+        DynamicRegistries.register(NovoAtlasRegistries.NOISE_MAP, NoiseMap.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.BIOME_MAP, BiomeMap.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.COLOR_MAPPING, ColorMappingData.DIRECT_CODEC);
         DynamicRegistries.register(NovoAtlasRegistries.ATLAS, Atlas.DIRECT_CODEC);
@@ -74,6 +76,8 @@ public class NovoAtlasFabric implements ModInitializer {
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-blend-to-random-example"), mod, activation);
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-cave-biome-example"), mod, activation);
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-no-caves-example"), mod, activation);
+//        Since NoiseMaps are an advanced feature, don't enable the example pack by default (plus, it would fuck with normal worlds)
+        ResourceLoader.registerBuiltinPack(NovoAtlas.id("noisemap-example"), mod, PackActivationType.NORMAL);
 
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(NovoAtlasRegistries.GRAYSCALE_IMAGES.identifier(), ResourceIndex.GRAYSCALE_IMAGES);
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(NovoAtlasRegistries.COLOR_IMAGES.identifier(), ResourceIndex.COLOR_IMAGES);

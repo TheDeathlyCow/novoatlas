@@ -12,6 +12,7 @@ import com.thedeathlycow.novoatlas.impl.v2.gen.density.LerpHeightMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.BiomeMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.HeightMap;
+import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.NoiseMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.biome.ColorMappingData;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bicubic;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Bilinear;
@@ -70,6 +71,7 @@ public final class NovoAtlasNeoForge {
     private static void registerDatapackRegistries(DataPackRegistryEvent.NewRegistry event) {
         event.dataPackRegistry(NovoAtlasRegistries.IMAGE_LOADER, ImageLoader.DIRECT_CODEC);
         event.dataPackRegistry(NovoAtlasRegistries.HEIGHT_MAP, HeightMap.DIRECT_CODEC);
+        event.dataPackRegistry(NovoAtlasRegistries.NOISE_MAP, NoiseMap.DIRECT_CODEC);
         event.dataPackRegistry(NovoAtlasRegistries.BIOME_MAP, BiomeMap.DIRECT_CODEC);
         event.dataPackRegistry(NovoAtlasRegistries.COLOR_MAPPING, ColorMappingData.DIRECT_CODEC);
         event.dataPackRegistry(NovoAtlasRegistries.ATLAS, Atlas.DIRECT_CODEC);
@@ -146,6 +148,16 @@ public final class NovoAtlasNeoForge {
                     PackType.SERVER_DATA,
                     Component.literal("novoatlas/avila-no-caves-example"),
                     packSource,
+                    false,
+                    Pack.Position.TOP
+            );
+
+            event.addPackFinders(
+                    NovoAtlas.id("resourcepacks/noisemap-example"),
+                    PackType.SERVER_DATA,
+                    Component.literal("novoatlas/noisemap-example"),
+//                    Since NoiseMaps are an advanced feature, don't enable the example pack by default (plus, it would fuck with normal worlds)
+                    PackSource.FEATURE,
                     false,
                     Pack.Position.TOP
             );

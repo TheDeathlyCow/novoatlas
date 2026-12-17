@@ -52,10 +52,9 @@ public record Scaling(
 
         private static final Codec<InterpolatedScale> MAP_CODEC = RecordCodecBuilder.create(
                 instance -> instance.group(
-                        // FIXME: this doesnt encode an empty optional. however, i am too lazy to figure out another way
-                        // to get the inline interpolation data for now.
-                        Interpolator.BASE_CODEC
-                                .forGetter(InterpolatedScale::getInterpolation),
+                        Interpolator.BASE_CODEC.codec()
+                                .optionalFieldOf("interpolation")
+                                .forGetter(i -> i.interpolation),
                         ExtraCodecs.POSITIVE_FLOAT
                                 .fieldOf("value")
                                 .forGetter(i -> i.value)
@@ -78,10 +77,6 @@ public record Scaling(
 
         public InterpolatedScale(float value) {
             this(DEFAULT.interpolation(), value);
-        }
-
-        public InterpolatedScale(Interpolator interpolation, float value) {
-            this(Optional.of(interpolation), value);
         }
 
         public Interpolator getInterpolation() {

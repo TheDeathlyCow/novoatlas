@@ -1,6 +1,7 @@
 package com.thedeathlycow.novoatlas.impl.v2.image.transform;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.interpolation.Interpolator;
 
@@ -9,30 +10,43 @@ import java.util.Optional;
 public record ImageTransform(
         Optional<ImageWrapping> imageWrapping,
         Scaling scaling,
-        Offset offset
+        CenterOffset centerOffset,
+        int startingY
 ) {
     public static final ImageTransform DEFAULT = new ImageTransform(
             Optional.empty(),
             Scaling.DEFAULT,
-            Offset.DEFAULT
+            CenterOffset.DEFAULT,
+            0
     );
 
     public static final Codec<ImageTransform> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
                     ImageWrapping.CODEC
                             .optionalFieldOf("image_wrapping")
-                            .forGetter(ImageTransform::imageWrapping),
+                            .forGetter(i -> i.imageWrapping),
                     Scaling.CODEC
                             .optionalFieldOf("scaling", DEFAULT.scaling())
-                            .forGetter(ImageTransform::scaling),
-                    Offset.CODEC
-                            .optionalFieldOf("offset", DEFAULT.offset())
-                            .forGetter(ImageTransform::offset)
+                            .forGetter(i -> i.scaling),
+                    CenterOffset.CODEC
+                            .optionalFieldOf("center_offset", DEFAULT.centerOffset())
+                            .forGetter(i -> i.centerOffset),
+                    Codec.INT
+                            .optionalFieldOf("starting_y", DEFAULT.startingY())
+                            .forGetter(i -> i.startingY)
             ).apply(instance, ImageTransform::new)
     );
 
+    public static final Codec<ImageTransform> HORIZONTAL_CODEC = CODEC.validate(transform -> {
+        if (transform.startingY != 0) {
+            return DataResult.error(() -> "Horizontal-only transform uses startingY (biome maps cant use startingY)");
+        } else {
+            return DataResult.success(transform);
+        }
+    });
+
     public boolean isUnitTransform() {
-        return this == DEFAULT || (this.imageWrapping.isEmpty() && this.scaling.isUnitScaling() && this.offset.isUnitOffset());
+        return this == DEFAULT || (this.imageWrapping.isEmpty() && this.scaling.isUnitScaling() && this.centerOffset.isUnitOffset() && this.startingY == 0);
     }
 
     /// Merges another transform into this one.
@@ -53,7 +67,8 @@ public record ImageTransform(
         return new ImageTransform(
                 this.imageWrapping.or(() -> other.imageWrapping),
                 this.scaling.merge(other.scaling),
-                this.offset.merge(other.offset)
+                this.centerOffset.merge(other.centerOffset),
+                this.startingY + other.startingY
         );
     }
 
@@ -73,15 +88,15 @@ public record ImageTransform(
         return this.scaling.horizontalScale().getInterpolation();
     }
 
-    public double getRelativeOffsetX() {
-        return this.offset.relativeX();
+    public double getOffsetX() {
+        return this.centerOffset.x();
     }
 
-    public double getRelativeOffsetZ() {
-        return this.offset.relativeZ();
+    public double getOffsetZ() {
+        return this.centerOffset.z();
     }
 
     public int getStartingY() {
-        return this.offset.absoluteY();
+        return startingY;
     }
 }

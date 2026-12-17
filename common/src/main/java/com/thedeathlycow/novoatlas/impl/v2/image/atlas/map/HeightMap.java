@@ -41,17 +41,17 @@ public final class HeightMap implements ImageWithMeta {
         double xR = CoordinateSpace.coordToIndexWithAlpha(
                 coordX,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetX(),
+                mergedTransform.getOffsetX(),
                 this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(
                 coordZ,
                 mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getRelativeOffsetZ(),
+                mergedTransform.getOffsetZ(),
                 this.data.height()
         );
 
-        double height = transform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform));
+        double height = mergedTransform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform));
 
         return (int) Math.round(mergedTransform.getVerticalScaleValue() * height + mergedTransform.getStartingY());
     }

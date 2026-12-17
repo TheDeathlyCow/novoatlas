@@ -13,7 +13,6 @@ import java.util.function.Function;
 public interface Interpolator {
     MapCodec<Interpolator> BASE_CODEC = NovoAtlasBuiltinRegistries.INTERPOLATOR_TYPE.byNameCodec()
             .dispatchMap(
-                    "interpolation",
                     Interpolator::codec,
                     Function.identity()
             );
