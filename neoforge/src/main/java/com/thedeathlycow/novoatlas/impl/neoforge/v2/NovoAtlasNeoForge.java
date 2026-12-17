@@ -25,7 +25,6 @@ import com.thedeathlycow.novoatlas.impl.v2.image.sampler.SingleImageSampler;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasBuiltinRegistries;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -37,7 +36,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
@@ -68,13 +67,13 @@ public final class NovoAtlasNeoForge {
         event.addListener(NovoAtlasRegistries.COLOR_IMAGES.identifier(), ResourceIndex.COLOR_IMAGES);
     }
 
-    private static void registerDatapackRegistries(DataPackRegistryEvent.NewRegistry event) {
-        event.dataPackRegistry(NovoAtlasRegistries.IMAGE_LOADER, ImageLoader.DIRECT_CODEC);
-        event.dataPackRegistry(NovoAtlasRegistries.HEIGHT_MAP, HeightMap.DIRECT_CODEC);
-        event.dataPackRegistry(NovoAtlasRegistries.NOISE_MAP, NoiseMap.DIRECT_CODEC);
-        event.dataPackRegistry(NovoAtlasRegistries.BIOME_MAP, BiomeMap.DIRECT_CODEC);
-        event.dataPackRegistry(NovoAtlasRegistries.COLOR_MAPPING, ColorMappingData.DIRECT_CODEC);
-        event.dataPackRegistry(NovoAtlasRegistries.ATLAS, Atlas.DIRECT_CODEC);
+    private static void registerDatapackRegistries(NewDatapackRegistryEvent event) {
+        event.worldRegistry(NovoAtlasRegistries.IMAGE_LOADER, ImageLoader.DIRECT_CODEC);
+        event.worldRegistry(NovoAtlasRegistries.HEIGHT_MAP, HeightMap.DIRECT_CODEC);
+        event.worldRegistry(NovoAtlasRegistries.NOISE_MAP, NoiseMap.DIRECT_CODEC);
+        event.worldRegistry(NovoAtlasRegistries.BIOME_MAP, BiomeMap.DIRECT_CODEC);
+        event.worldRegistry(NovoAtlasRegistries.COLOR_MAPPING, ColorMappingData.DIRECT_CODEC);
+        event.worldRegistry(NovoAtlasRegistries.ATLAS, Atlas.DIRECT_CODEC);
     }
 
     private static void register(RegisterEvent event) {
