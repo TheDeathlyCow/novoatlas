@@ -9,7 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.gen.noise.NoiseStackWithMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.NoiseMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
-import com.thedeathlycow.novoatlas.duck.NoiseWithImage;
+import com.thedeathlycow.novoatlas.impl.v2.gen.noise.NoiseWithImage;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.levelgen.synth.NoiseStack;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;

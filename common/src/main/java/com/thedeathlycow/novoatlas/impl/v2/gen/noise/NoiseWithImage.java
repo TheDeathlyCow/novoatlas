@@ -1,4 +1,4 @@
-package com.thedeathlycow.novoatlas.duck;
+package com.thedeathlycow.novoatlas.impl.v2.gen.noise;
 
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.NoiseMap;
 import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
