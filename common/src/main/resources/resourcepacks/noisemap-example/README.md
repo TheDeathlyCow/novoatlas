@@ -32,13 +32,13 @@ Overwriting a noise with NovoAtlas in your datapack is fairly simple. All you ha
   "base_amplitude": 1.2453007926713473,
   "base_octave": -10,
   "octave_count": 6,
-  "novoatlas:map": "noisemap-example:star-island"
+  "novoatlas-experimental:map": "noisemap-example:star-island"
 }
 ```
 
 Note: For now, noise maps live under the `novoatlas-experimental` namespace. When this feature becomes stable, it will be moved to the normal `novoatlas` namespace.
 
-```json
+```jsonc
 // noisemap-example/data/novoatlas-experimental/maps/noise_map/star-island.json
 {
   "data": {
