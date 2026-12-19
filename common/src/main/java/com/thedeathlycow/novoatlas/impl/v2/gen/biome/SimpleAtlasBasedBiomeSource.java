@@ -5,9 +5,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.Atlas;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.stream.Stream;
@@ -39,7 +39,7 @@ public final class SimpleAtlasBasedBiomeSource extends BiomeSource {
     }
 
     @Override
-    public BiomeResolver createResolver(Climate.Sampler sampler) {
+    public NoiseBiomeResolver createResolver(Climate.Sampler sampler) {
         return this.atlas.value().createBiomeResolver();
     }
 }

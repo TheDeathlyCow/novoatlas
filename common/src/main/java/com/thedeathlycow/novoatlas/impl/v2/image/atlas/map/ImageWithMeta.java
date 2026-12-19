@@ -49,8 +49,8 @@ public sealed interface ImageWithMeta permits BiomeMap, HeightMap, NoiseMap {
         public double getDistanceToBounds(int coordX, int coordZ) {
             Vector2i p = new Vector2i(coordX, coordZ);
             Vector2i clampedEdgePoint = new Vector2i(
-                    Mth.clamp(p.x(), this.minCoordX, this.maxCoordX),
-                    Mth.clamp(p.y(), this.minCoordZ, this.maxCoordZ)
+                    Math.clamp(p.x(), this.minCoordX, this.maxCoordX),
+                    Math.clamp(p.y(), this.minCoordZ, this.maxCoordZ)
             );
 
             return p.distance(clampedEdgePoint);

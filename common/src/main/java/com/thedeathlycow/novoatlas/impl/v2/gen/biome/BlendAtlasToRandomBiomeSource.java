@@ -11,9 +11,9 @@ import net.minecraft.data.worldgen.NoiseData;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import net.minecraft.world.level.levelgen.synth.Noise;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -70,10 +70,10 @@ public class BlendAtlasToRandomBiomeSource extends BiomeSource {
     }
 
     @Override
-    public BiomeResolver createResolver(Climate.Sampler sampler) {
+    public NoiseBiomeResolver createResolver(Climate.Sampler sampler) {
         Atlas atlas = this.atlas.value();
-        BiomeResolver insideMapResolver = atlas.createBiomeResolver();
-        BiomeResolver outsideMapResolver = this.outsideMap.createResolver(sampler);
+        NoiseBiomeResolver insideMapResolver = atlas.createBiomeResolver();
+        NoiseBiomeResolver outsideMapResolver = this.outsideMap.createResolver(sampler);
 
         return new BlendAtlasToRandomBiomeSource.BlendedBiomeResolver(
                 atlas.surfaceBiomeMap().value().computeBounds(atlas.transform()),
@@ -86,11 +86,11 @@ public class BlendAtlasToRandomBiomeSource extends BiomeSource {
 
     private record BlendedBiomeResolver(
             ImageWithMeta.Bounds bounds,
-            BiomeResolver insideMapResolver,
-            BiomeResolver outsideMapResolver,
+            NoiseBiomeResolver insideMapResolver,
+            NoiseBiomeResolver outsideMapResolver,
             float blendDistance,
             Noise blendNoise
-    ) implements BiomeResolver {
+    ) implements NoiseBiomeResolver {
         @Override
         public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ) {
             if (this.bounds.isInsideMap(quartX, quartZ)) {
@@ -107,7 +107,7 @@ public class BlendAtlasToRandomBiomeSource extends BiomeSource {
 
             alpha = Blending.smoothstep(0f, 1f, alpha);
 
-            float noise = Mth.clamp(this.generateNoise(quartX, quartZ, 0.25f, 0.15f), 0f, 1f);
+            float noise = Math.clamp(this.generateNoise(quartX, quartZ, 0.25f, 0.15f), 0f, 1f);
 
             if (noise < alpha) {
                 return this.outsideMapResolver.getNoiseBiome(quartX, quartY, quartZ);

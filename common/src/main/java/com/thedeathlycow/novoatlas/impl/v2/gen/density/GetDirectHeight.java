@@ -81,10 +81,10 @@ public record GetDirectHeight(
         public void sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
             int index = 0;
 
-            for (int z = 0; z < volume.sizeZ(); z++) {
-                for (int x = 0; x < volume.sizeX(); x++) {
+            for (int x = 0; x < volume.sizeX(); x++) {
+                for (int z = 0; z < volume.sizeZ(); z++) {
                     final int elevation = this.heightMap.getHeightValue(volume.blockX(x), volume.blockZ(z), this.transform) + this.offset;
-                    final float density = Mth.clamp(elevation, this.minValue, this.maxValue);
+                    final float density = Math.clamp(elevation, this.minValue, this.maxValue);
 
                     for (int y = 0; y < volume.sizeY(); y++) {
                         outputBuffer.set(index, density);
@@ -97,7 +97,7 @@ public record GetDirectHeight(
         @Override
         public float sampleValue(SamplerContext context, int blockX, int blockY, int blockZ) {
             final int elevation = this.heightMap.getHeightValue(blockX, blockZ, this.transform) + this.offset;
-            return Mth.clamp(elevation, this.minValue, this.maxValue);
+            return Math.clamp(elevation, this.minValue, this.maxValue);
         }
     }
 }

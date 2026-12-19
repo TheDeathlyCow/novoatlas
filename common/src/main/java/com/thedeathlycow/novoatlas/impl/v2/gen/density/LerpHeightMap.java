@@ -7,7 +7,6 @@ import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import net.minecraft.core.Holder;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Interval;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.densityfunction.*;
 import org.jspecify.annotations.NonNull;
 
@@ -65,12 +64,12 @@ public record LerpHeightMap(
         public void sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
             int index = 0;
 
-            for (int z = 0; z < volume.sizeZ(); z++) {
-                for (int x = 0; x < volume.sizeX(); x++) {
+            for (int x = 0; x < volume.sizeX(); x++) {
+                for (int z = 0; z < volume.sizeZ(); z++) {
                     final int elevation = this.heightMap.getHeightValue(volume.blockX(x), volume.blockZ(z), this.transform);
 
                     for (int y = 0; y < volume.sizeY(); y++) {
-                        float yOffset = Mth.clamp(elevation - volume.blockY(y), -blockRange, blockRange);
+                        float yOffset = Math.clamp(elevation - volume.blockY(y), -blockRange, blockRange);
                         float density = yOffset / blockRange;
                         outputBuffer.set(index, density);
 
@@ -83,7 +82,7 @@ public record LerpHeightMap(
         @Override
         public float sampleValue(SamplerContext context, int blockX, int blockY, int blockZ) {
             int elevation = this.heightMap.getHeightValue(blockX, blockZ, this.transform);
-            float yOffset = Mth.clamp(elevation - blockY, -blockRange, blockRange);
+            float yOffset = Math.clamp(elevation - blockY, -blockRange, blockRange);
             return yOffset / blockRange;
         }
     }

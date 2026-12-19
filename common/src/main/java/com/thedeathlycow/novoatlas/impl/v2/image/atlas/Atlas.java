@@ -14,6 +14,7 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
@@ -83,7 +84,7 @@ public final class Atlas {
         }
     }
 
-    public BiomeResolver createBiomeResolver() {
+    public NoiseBiomeResolver createBiomeResolver() {
         if (this.caveBiomes.isEmpty()) {
             return (quartX, _, quartZ) -> this.getSurfaceBiome(quartX, quartZ);
         } else {

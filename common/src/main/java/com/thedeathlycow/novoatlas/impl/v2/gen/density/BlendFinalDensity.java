@@ -101,8 +101,8 @@ public record BlendFinalDensity(
                 this.outsideMap.sampleVolume(context, outsideBuffer, volume);
                 int index = 0;
 
-                for (int z = 0; z < volume.sizeZ(); z++) {
-                    for (int x = 0; x < volume.sizeX(); x++) {
+                for (int x = 0; x < volume.sizeX(); x++) {
+                    for (int z = 0; z < volume.sizeZ(); z++) {
                         final float alpha = Blending.smoothstep(
                                 0,
                                 this.blendDistance,
@@ -112,7 +112,7 @@ public record BlendFinalDensity(
 
                         for (int y = 0; y < volume.sizeY(); y++) {
                             float height = outputBuffer.get(index) + 8;
-                            float yOffset = Mth.clamp(height - volume.blockY(y), -5, 5);
+                            float yOffset = Math.clamp(height - volume.blockY(y), -5, 5);
                             float heightDensity = yOffset / 5;
 
                             float outsideValue = outsideBuffer.get(index);
@@ -131,7 +131,7 @@ public record BlendFinalDensity(
         @Override
         public float sampleBlendedValue(SamplerContext context, int blockX, int blockY, int blockZ, float alpha, ImageWithMeta.Bounds bounds) {
             float elevation = this.preliminaryHeight.sampleValue(context, blockX, blockY, blockZ) + 8;
-            float yOffset = Mth.clamp(elevation - blockY, -5, 5);
+            float yOffset = Math.clamp(elevation - blockY, -5, 5);
             float heightDensity = yOffset / 5;
 
             float inside = insideMap.sampleValue(context, blockX, blockY, blockZ);

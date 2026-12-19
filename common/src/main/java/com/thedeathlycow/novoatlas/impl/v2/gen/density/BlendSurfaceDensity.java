@@ -90,8 +90,8 @@ public record BlendSurfaceDensity(
                 this.outsideMap.sampleVolume(context, outsideBuffer, volume);
                 int index = 0;
 
-                for (int z = 0; z < volume.sizeZ(); z++) {
-                    for (int x = 0; x < volume.sizeX(); x++) {
+                for (int x = 0; x < volume.sizeX(); x++) {
+                    for (int z = 0; z < volume.sizeZ(); z++) {
                         final float alpha = Blending.smoothstep(
                                 0,
                                 this.blendDistance,
