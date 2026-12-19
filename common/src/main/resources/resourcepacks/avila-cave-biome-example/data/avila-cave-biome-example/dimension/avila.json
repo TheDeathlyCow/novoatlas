@@ -1,14 +1,13 @@
 {
     "type": "minecraft:overworld",
     "generator": {
-        "type": "novoatlas:image_map",
-        "map_info": "avila-cave-biome-example:avila",
+        "type": "novoatlas:simple_atlas",
+        "atlas": "avila-cave-biome-example:avila",
         "settings": "minecraft:overworld",
         "underground_density_function": "novoatlas:caves",
         "biome_source": {
-            "type": "novoatlas:biome_cell_color_map",
-            "map_info": "avila-cave-biome-example:avila",
-            "default_biome": "minecraft:the_void"
+            "type": "novoatlas:simple_atlas",
+            "atlas": "avila-cave-biome-example:avila"
         }
     }
 }

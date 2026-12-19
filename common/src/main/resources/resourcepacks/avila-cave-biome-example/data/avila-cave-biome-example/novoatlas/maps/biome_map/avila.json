@@ -1,0 +1,10 @@
+{
+    "transform": {},
+    "data": {
+        "type": "novoatlas:single_image",
+        "loader": "novoatlas:color",
+        "image_id": "avila-cave-biome-example:avila"
+    },
+    "strict": false,
+    "color_mapping": "#novoatlas:is_overworld/surface"
+}

@@ -1,15 +1,14 @@
 {
     "type": "minecraft:overworld",
     "generator": {
-        "type": "novoatlas-experimental:blend_image_map_to_random",
-        "map_info": "avila-random-example:avila",
+        "type": "novoatlas-experimental:blend_atlas_to_random",
+        "atlas": "avila-random-example:avila",
         "settings": "minecraft:overworld",
         "underground_density_function": "novoatlas:caves",
         "blend_distance": 256,
         "biome_source": {
-            "type": "novoatlas-experimental:bounded_biome_cell_color_map",
-            "map_info": "avila-random-example:avila",
-            "default_biome": "minecraft:the_void",
+            "type": "novoatlas-experimental:blend_atlas_to_random",
+            "atlas": "avila-random-example:avila",
             "blend_distance": 64,
             "outside_map": {
                 "type": "minecraft:multi_noise",
