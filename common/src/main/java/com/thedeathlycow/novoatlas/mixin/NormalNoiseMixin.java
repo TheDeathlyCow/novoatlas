@@ -38,7 +38,7 @@ public class NormalNoiseMixin implements NoiseWithImage {
                                 .assumeMapUnsafe(original)
                                 .forGetter(Function.identity()),
                         NoiseMap.CODEC
-                                .optionalFieldOf("novoatlas:map")
+                                .optionalFieldOf("novoatlas-experimental:map")
                                 .forGetter(noise -> ((NoiseWithImage) noise).novoatlas$getMap())
                 ).apply(instance, ((noiseInstance, map) -> {
                     ((NoiseWithImage) noiseInstance).novoatlas$setMap(map);
