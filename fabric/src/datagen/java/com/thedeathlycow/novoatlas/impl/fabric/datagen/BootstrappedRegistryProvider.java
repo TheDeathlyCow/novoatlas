@@ -1,5 +1,6 @@
 package com.thedeathlycow.novoatlas.impl.fabric.datagen;
 
+import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
@@ -15,6 +16,8 @@ public class BootstrappedRegistryProvider extends FabricDynamicRegistryProvider 
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
         entries.addAll(registries.lookupOrThrow(Registries.DENSITY_FUNCTION));
+        entries.addAll(registries.lookupOrThrow(NovoAtlasRegistries.COLOR_MAPPING));
+        entries.addAll(registries.lookupOrThrow(NovoAtlasRegistries.IMAGE_LOADER));
     }
 
     @Override

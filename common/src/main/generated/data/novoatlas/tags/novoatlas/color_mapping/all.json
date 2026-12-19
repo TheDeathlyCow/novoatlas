@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#novoatlas:is_overworld",
+      "required": false
+    },
+    {
+      "id": "#novoatlas:is_nether",
+      "required": false
+    },
+    {
+      "id": "#novoatlas:is_end",
+      "required": false
+    }
+  ]
+}

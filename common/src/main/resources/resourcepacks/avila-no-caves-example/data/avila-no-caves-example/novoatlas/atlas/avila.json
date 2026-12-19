@@ -1,0 +1,18 @@
+{
+    "transform": {
+        "center_offset": [0, 0],
+        "starting_y": 0,
+        "scaling": {
+            "vertical_scale": 1,
+            "horizontal_scale": {
+                "value": 1,
+                "interpolation": {
+                    "type": "novoatlas:nearest_neighbor"
+                }
+            }
+        },
+        "image_wrapping": "clamp_to_edge"
+    },
+    "height_map": "avila-no-caves-example:avila",
+    "surface_biome_map": "avila-no-caves-example:avila"
+}
