@@ -10,5 +10,5 @@
   "base_amplitude": 1.2453007926713473,
   "base_octave": -10,
   "octave_count": 6,
-  "novoatlas:map": "noisemap-example:star-island-temp"
+  "novoatlas-experimental:map": "noisemap-example:star-island-temp"
 }

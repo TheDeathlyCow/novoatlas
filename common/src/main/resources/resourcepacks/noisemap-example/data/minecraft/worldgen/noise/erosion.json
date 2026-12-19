@@ -9,6 +9,6 @@
   "base_amplitude": 1.063180125160734,
   "base_octave": -9,
   "octave_count": 5,
-  "novoatlas:map": "noisemap-example:star-island-erosion"
+  "novoatlas-experimental:map": "noisemap-example:star-island-erosion"
 
 }

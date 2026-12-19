@@ -13,6 +13,6 @@
   "base_amplitude": 0.8880832896205223,
   "base_octave": -9,
   "octave_count": 9,
-  "novoatlas:map": "noisemap-example:star-island"
+  "novoatlas-experimental:map": "noisemap-example:star-island"
 
 }
