@@ -25,15 +25,12 @@ public class NormalNoiseMixin implements NoiseWithImage {
     @Unique
     private Optional<Holder<NoiseMap>> noiseMap = Optional.empty();
 
-    @Unique
-    private ImageTransform transform;
-
     @WrapOperation(method = "create", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/synth/NoiseStack;builder()Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Builder;"))
     public NoiseStack.Builder useNovoAtlasBuilder(Operation<NoiseStack.Builder> original) {
-        return this.noiseMap.map(noiseMapHolder -> NoiseStackWithMap.builder(noiseMapHolder, this.transform)).orElseGet(original::call);
+        return this.noiseMap.map(NoiseStackWithMap::builder).orElseGet(original::call);
     }
 
-//    thanks apollo :)
+    //    thanks apollo :)
     @ModifyExpressionValue(method = "<clinit>", at = @At(value = "INVOKE", target = "Lcom/mojang/serialization/Codec;xmap(Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;"))
     private static Codec<NormalNoise> wrapCodec(Codec<NormalNoise> original) {
         return RecordCodecBuilder.create(instance -> instance.group(
@@ -42,14 +39,10 @@ public class NormalNoiseMixin implements NoiseWithImage {
                                 .forGetter(Function.identity()),
                         NoiseMap.CODEC
                                 .optionalFieldOf("novoatlas:map")
-                                .forGetter(noise -> ((NoiseWithImage) noise).novoatlas$getMap()),
-                        ImageTransform.CODEC
-                                .optionalFieldOf("novoatlas:transform", ImageTransform.DEFAULT)
-                                .forGetter(noise -> ((NoiseWithImage) noise).novoatlas$getTransform())
-                ).apply(instance, ((noiseInstance, map, transform) -> {
-            ((NoiseWithImage) noiseInstance).novoatlas$setMap(map);
-            ((NoiseWithImage) noiseInstance).novoatlas$setTransform(transform);
-                return noiseInstance;
+                                .forGetter(noise -> ((NoiseWithImage) noise).novoatlas$getMap())
+                ).apply(instance, ((noiseInstance, map) -> {
+                    ((NoiseWithImage) noiseInstance).novoatlas$setMap(map);
+                    return noiseInstance;
                 }))
         );
     }
@@ -60,17 +53,7 @@ public class NormalNoiseMixin implements NoiseWithImage {
     }
 
     @Override
-    public ImageTransform novoatlas$getTransform() {
-        return this.transform;
-    }
-
-    @Override
     public void novoatlas$setMap(Optional<Holder<NoiseMap>> map) {
         this.noiseMap = map;
-    }
-
-    @Override
-    public void novoatlas$setTransform(ImageTransform transform) {
-        this.transform = transform;
     }
 }

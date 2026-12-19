@@ -1,6 +1,5 @@
 package com.thedeathlycow.novoatlas.impl.v2.image.atlas.map;
 
-import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -12,6 +11,8 @@ import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.codec.RegistryFileCodec;
 import org.jetbrains.annotations.ApiStatus;
+
+import java.util.function.Supplier;
 
 @ApiStatus.Experimental
 public final class NoiseMap implements ImageWithMeta {
@@ -28,37 +29,36 @@ public final class NoiseMap implements ImageWithMeta {
             ).apply(instance, NoiseMap::new)
     );
 
-    private final ImageTransform transform;
-    private final ImageSampler data;
-    private Supplier<Bounds> bounds = null;
-
     public static final Codec<Holder<NoiseMap>> CODEC = RegistryFileCodec.create(NovoAtlasRegistries.NOISE_MAP, DIRECT_CODEC, true);
 
+    private final ImageTransform transform;
+    private final ImageSampler data;
+    private final Supplier<Bounds> bounds;
+
     public NoiseMap(ImageTransform transform, ImageSampler data) {
-        this.transform = transform; this.data = data;
+        this.transform = transform;
+        this.data = data;
         this.bounds = Suppliers.memoize(() -> this.computeBounds(ImageTransform.DEFAULT));
     }
 
-    public float getValue(int coordX, int coordZ, ImageTransform baseTransform) {
-        ImageTransform mergedTransform = this.transform.merge(baseTransform);
-
+    public float getValue(int coordX, int coordZ) {
         double xR = CoordinateSpace.coordToIndexWithAlpha(
                 coordX,
-                mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getOffsetX(),
+                transform.getHorizontalScaleValue(),
+                transform.getOffsetX(),
                 this.data.width()
         );
         double zR = CoordinateSpace.coordToIndexWithAlpha(
                 coordZ,
-                mergedTransform.getHorizontalScaleValue(),
-                mergedTransform.getOffsetZ(),
+                transform.getHorizontalScaleValue(),
+                transform.getOffsetZ(),
                 this.data.height()
         );
-        double height = transform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, mergedTransform));
+        double height = transform.getHorizontalScaleInterpolation().sample(xR, zR, Interpolator.context(this.data, transform));
 
         height = height / SCALING_FACTOR;
         height -= 0.5;
-        return (float) (mergedTransform.getVerticalScaleValue() * height + mergedTransform.getStartingY());
+        return (float) (transform.getVerticalScaleValue() * height + transform.getStartingY());
     }
 
     @Override

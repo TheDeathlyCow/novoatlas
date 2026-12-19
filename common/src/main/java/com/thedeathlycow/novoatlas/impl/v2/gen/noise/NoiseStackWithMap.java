@@ -1,7 +1,6 @@
 package com.thedeathlycow.novoatlas.impl.v2.gen.noise;
 
 import com.thedeathlycow.novoatlas.impl.v2.image.atlas.map.NoiseMap;
-import com.thedeathlycow.novoatlas.impl.v2.image.transform.ImageTransform;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.densityfunction.DensityBuffer;
@@ -14,24 +13,20 @@ import org.jetbrains.annotations.ApiStatus;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @ApiStatus.Experimental
 public class NoiseStackWithMap extends NoiseStack {
-
     protected final NoiseMap map;
-    protected final ImageTransform transform;
 
-    public NoiseStackWithMap(NoiseStack.Layer[] layers, NoiseMap map, ImageTransform transform) {
+    public NoiseStackWithMap(NoiseStack.Layer[] layers, NoiseMap map) {
         super(layers);
         this.map = map;
-        this.transform = transform;
     }
 
     @Override
     public float get(final double x, final double y, final double z) {
         if (map.isInsideMap(Mth.floor(x), Mth.floor(z))) {
-            return map.getValue(Mth.floor(x), Mth.floor(z), this.transform);
+            return map.getValue(Mth.floor(x), Mth.floor(z));
         }
         float value = 0.0F;
 
@@ -44,19 +39,17 @@ public class NoiseStackWithMap extends NoiseStack {
     }
 
 
-    public static NoiseStack.Builder builder(Holder<NoiseMap> map, ImageTransform transform) {
-            return new NoiseStackWithMap.Builder(map.value(), transform);
+    public static NoiseStack.Builder builder(Holder<NoiseMap> map) {
+        return new NoiseStackWithMap.Builder(map.value());
     }
 
     public static class Builder extends NoiseStack.Builder {
         private final List<Layer> layers = new ArrayList<>();
         private final NoiseMap map;
-        private final ImageTransform transform;
 
-        private Builder(NoiseMap map, ImageTransform transform) {
+        private Builder(NoiseMap map) {
             super();
             this.map = map;
-            this.transform = transform;
         }
 
 
@@ -79,24 +72,27 @@ public class NoiseStackWithMap extends NoiseStack {
         public NoiseStackWithMap build() {
             NoiseStack.Layer[] layers = this.layers.toArray(NoiseStack.Layer[]::new);
             if (this.layers.stream().allMatch(layer -> layer.noise().getClass() == PerlinNoise.class)) {
-                    return new NoiseStackWithMap.Perlin(layers, this.map, this.transform);
+                return new NoiseStackWithMap.Perlin(layers, this.map);
             } else {
                 return this.layers.stream().allMatch(layer -> layer.noise().getClass() == SmearedPerlinNoise.class)
-                        ? new NoiseStackWithMap.SmearedPerlin(layers, this.map, this.transform)
-                        : new NoiseStackWithMap(layers, this.map, this.transform);
+                        ? new NoiseStackWithMap.SmearedPerlin(layers, this.map)
+                        : new NoiseStackWithMap(layers, this.map);
             }
         }
     }
 
     public static class Perlin extends NoiseStackWithMap {
-        private Perlin(final NoiseStack.Layer[] layers, NoiseMap map, ImageTransform transform) {
-            super(layers, map, transform);
+        private Perlin(final NoiseStack.Layer[] layers, NoiseMap map) {
+            super(layers, map);
         }
 
         @Override
         public float get(final double x, final double y, final double z) {
-            if (map.isInsideMap(Mth.floor(x), Mth.floor(z))) {
-                return map.getValue(Mth.floor(x), Mth.floor(z), this.transform);
+            int blockX = Mth.floor(x);
+            int blockZ = Mth.floor(z);
+
+            if (map.isInsideMap(blockX, blockZ)) {
+                return map.getValue(blockX, blockZ);
             }
 
             float value = 0.0F;
@@ -119,14 +115,17 @@ public class NoiseStackWithMap extends NoiseStack {
     }
 
     public static class SmearedPerlin extends NoiseStackWithMap {
-        private SmearedPerlin(final NoiseStack.Layer[] layers, NoiseMap map, ImageTransform transform) {
-            super(layers, map, transform);
+        private SmearedPerlin(final NoiseStack.Layer[] layers, NoiseMap map) {
+            super(layers, map);
         }
 
         @Override
         public float get(final double x, final double y, final double z) {
-            if (map.isInsideMap(Mth.floor(x), Mth.floor(z))) {
-                return map.getValue(Mth.floor(x), Mth.floor(z), this.transform);
+            int blockX = Mth.floor(x);
+            int blockZ = Mth.floor(z);
+
+            if (map.isInsideMap(blockX, blockZ)) {
+                return map.getValue(blockX, blockZ);
             }
 
             float value = 0.0F;
