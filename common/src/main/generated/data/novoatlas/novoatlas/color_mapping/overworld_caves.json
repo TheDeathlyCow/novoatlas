@@ -1,6 +1,7 @@
 {
   "biomes": {
     "#16352d": "minecraft:deep_dark",
+    "#3bc7ff": "minecraft:ice_caves",
     "#52bf13": "minecraft:lush_caves",
     "#b7ab8d": "minecraft:dripstone_caves",
     "#ffbb00": "minecraft:sulfur_caves",

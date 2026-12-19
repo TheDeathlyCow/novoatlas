@@ -51,6 +51,7 @@ public final class ColorMappingProvider implements SingleRegistryBootstrap<Color
                         .add(0x52bf13, Biomes.LUSH_CAVES)
                         .add(0xb7ab8d, Biomes.DRIPSTONE_CAVES)
                         .add(0xffbb00, Biomes.SULFUR_CAVES)
+                        .add(0x3bc7ff, Biomes.ICE_CAVES)
                         .build()
         );
     }
