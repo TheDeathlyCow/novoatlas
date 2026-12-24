@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:overworld",
+    "generator": {
+        "type": "novoatlas:simple_atlas",
+        "atlas": "avila-example:avila",
+        "settings": "minecraft:overworld",
+        "underground_density_function": "novoatlas:caves",
+        "biome_source": {
+            "type": "novoatlas:simple_atlas",
+            "atlas": "avila-example:avila"
+        }
+    }
+}
+

@@ -1,0 +1,40 @@
+{
+    "transform": {
+        "center_offset": [0, 0],
+        "starting_y": 0,
+        "scaling": {
+            "vertical_scale": 1,
+            "horizontal_scale": {
+                "value": 1,
+                "interpolation": {
+                    "type": "novoatlas:nearest_neighbor"
+                }
+            }
+        },
+        "image_wrapping": "clamp_to_edge"
+    },
+    "height_map": {
+        "transform": {},
+        "data": {
+            "type": "novoatlas:multi_image_rectangle/template",
+            "loader": "novoatlas:grayscale",
+			"image_path_template": "avila-example:%2$d/%1$d",
+			"size_px": 512,
+			"width_regions": 4,
+			"height_regions": 3
+        }
+    },
+    "surface_biome_map": {
+        "transform": {},
+        "data": {
+            "type": "novoatlas:multi_image_rectangle/template",
+            "loader": "novoatlas:color",
+            "image_path_template": "avila-example:%2$d/%1$d",
+			"size_px": 128,
+			"width_regions": 4,
+			"height_regions": 3
+        },
+        "strict": false,
+        "color_mapping": "#novoatlas:is_overworld/surface"
+    }
+}

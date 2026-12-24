@@ -1,0 +1,134 @@
+{
+    "transform": {
+        "center_offset": [0, 0],
+        "starting_y": 0,
+        "scaling": {
+            "vertical_scale": 1,
+            "horizontal_scale": {
+                "value": 1,
+                "interpolation": {
+                    "type": "novoatlas:nearest_neighbor"
+                }
+            }
+        },
+        "image_wrapping": "clamp_to_edge"
+    },
+    "height_map": {
+        "transform": {},
+        "data": {
+            "type": "novoatlas:multi_image_rectangle",
+            "loader": "novoatlas:grayscale",
+            "size_px": 512,
+            "images": [
+                {
+                    "pos": [0, 0],
+                    "image_id": "avila-example:img_0_0"
+                },
+                {
+                    "pos": [1, 0],
+                    "image_id": "avila-example:img_1_0"
+                },
+                {
+                    "pos": [2, 0],
+                    "image_id": "avila-example:img_2_0"
+                },
+                {
+                    "pos": [3, 0],
+                    "image_id": "avila-example:img_3_0"
+                },
+                {
+                    "pos": [0, 1],
+                    "image_id": "avila-example:img_0_1"
+                },
+                {
+                    "pos": [1, 1],
+                    "image_id": "avila-example:img_1_1"
+                },
+                {
+                    "pos": [2, 1],
+                    "image_id": "avila-example:img_2_1"
+                },
+                {
+                    "pos": [3, 1],
+                    "image_id": "avila-example:img_3_1"
+                },
+                {
+                    "pos": [0, 2],
+                    "image_id": "avila-example:img_0_2"
+                },
+                {
+                    "pos": [1, 2],
+                    "image_id": "avila-example:img_1_2"
+                },
+                {
+                    "pos": [2, 2],
+                    "image_id": "avila-example:img_2_2"
+                },
+                {
+                    "pos": [3, 2],
+                    "image_id": "avila-example:img_3_2"
+                }
+            ]
+        }
+    },
+    "surface_biome_map": {
+        "transform": {},
+        "data": {
+            "type": "novoatlas:multi_image_rectangle",
+            "loader": "novoatlas:color",
+            "size_px": 128,
+            "images": [
+                {
+                    "pos": [0, 0],
+                    "image_id": "avila-example:img_0_0"
+                },
+                {
+                    "pos": [1, 0],
+                    "image_id": "avila-example:img_1_0"
+                },
+                {
+                    "pos": [2, 0],
+                    "image_id": "avila-example:img_2_0"
+                },
+                {
+                    "pos": [3, 0],
+                    "image_id": "avila-example:img_3_0"
+                },
+                {
+                    "pos": [0, 1],
+                    "image_id": "avila-example:img_0_1"
+                },
+                {
+                    "pos": [1, 1],
+                    "image_id": "avila-example:img_1_1"
+                },
+                {
+                    "pos": [2, 1],
+                    "image_id": "avila-example:img_2_1"
+                },
+                {
+                    "pos": [3, 1],
+                    "image_id": "avila-example:img_3_1"
+                },
+                {
+                    "pos": [0, 2],
+                    "image_id": "avila-example:img_0_2"
+                },
+                {
+                    "pos": [1, 2],
+                    "image_id": "avila-example:img_1_2"
+                },
+                {
+                    "pos": [2, 2],
+                    "image_id": "avila-example:img_2_2"
+                },
+                {
+                    "pos": [3, 2],
+                    "image_id": "avila-example:img_3_2"
+                }
+            ]
+        },
+        "strict": false,
+        "color_mapping": "#novoatlas:is_overworld/surface"
+    }
+}
