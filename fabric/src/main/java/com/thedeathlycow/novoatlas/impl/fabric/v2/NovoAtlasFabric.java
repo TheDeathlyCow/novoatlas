@@ -22,6 +22,9 @@ import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageDataProvider;
 import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.io.ResourceIndex;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.SingleImageSampler;
+import com.thedeathlycow.novoatlas.impl.v2.image.sampler.multi.LtrbMultiImageSampler;
+import com.thedeathlycow.novoatlas.impl.v2.image.sampler.multi.MultiImageRectangleSampler;
+import com.thedeathlycow.novoatlas.impl.v2.image.sampler.multi.MultiImageRectangleTemplateSampler;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasBuiltinRegistries;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.fabricmc.api.ModInitializer;
@@ -57,6 +60,9 @@ public class NovoAtlasFabric implements ModInitializer {
         Registry.register(NovoAtlasBuiltinRegistries.IMAGE_DATA_PROVIDER_TYPE, NovoAtlas.id("color_32_bit"), ImageDataProvider.Color32Bit.CODEC);
 
         Registry.register(NovoAtlasBuiltinRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("single_image"), SingleImageSampler.CODEC);
+        Registry.register(NovoAtlasBuiltinRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("multi_image_rectangle"), MultiImageRectangleSampler.CODEC);
+        Registry.register(NovoAtlasBuiltinRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("multi_image_rectangle/template"), MultiImageRectangleTemplateSampler.CODEC);
+        Registry.register(NovoAtlasBuiltinRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("multi_image_rectangle/template/ltrb"), LtrbMultiImageSampler.CODEC);
 
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("lerp_heightmap"), LerpHeightMap.CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, NovoAtlas.id("get_direct_height"), GetDirectHeight.CODEC);
@@ -78,6 +84,9 @@ public class NovoAtlasFabric implements ModInitializer {
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-no-caves-example"), mod, activation);
 //        Since NoiseMaps are an advanced feature, don't enable the example pack by default (plus, it would fuck with normal worlds)
         ResourceLoader.registerBuiltinPack(NovoAtlas.id("noisemap-example"), mod, PackActivationType.NORMAL);
+        ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-multi-example"), mod, PackActivationType.NORMAL);
+        ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-multi-template-example"), mod, PackActivationType.NORMAL);
+        ResourceLoader.registerBuiltinPack(NovoAtlas.id("avila-multi-template-ltrb-example"), mod, PackActivationType.NORMAL);
 
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(NovoAtlasRegistries.GRAYSCALE_IMAGES.identifier(), ResourceIndex.GRAYSCALE_IMAGES);
         ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(NovoAtlasRegistries.COLOR_IMAGES.identifier(), ResourceIndex.COLOR_IMAGES);

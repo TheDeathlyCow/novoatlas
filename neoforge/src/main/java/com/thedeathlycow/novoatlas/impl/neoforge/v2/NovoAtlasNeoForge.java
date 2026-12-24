@@ -22,6 +22,9 @@ import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageDataProvider;
 import com.thedeathlycow.novoatlas.impl.v2.image.io.ImageLoader;
 import com.thedeathlycow.novoatlas.impl.v2.image.io.ResourceIndex;
 import com.thedeathlycow.novoatlas.impl.v2.image.sampler.SingleImageSampler;
+import com.thedeathlycow.novoatlas.impl.v2.image.sampler.multi.LtrbMultiImageSampler;
+import com.thedeathlycow.novoatlas.impl.v2.image.sampler.multi.MultiImageRectangleSampler;
+import com.thedeathlycow.novoatlas.impl.v2.image.sampler.multi.MultiImageRectangleTemplateSampler;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasBuiltinRegistries;
 import com.thedeathlycow.novoatlas.impl.v2.registry.NovoAtlasRegistries;
 import net.minecraft.core.Registry;
@@ -101,6 +104,9 @@ public final class NovoAtlasNeoForge {
 
         if (event.getRegistryKey() == NovoAtlasRegistries.IMAGE_SAMPLER_TYPE) {
             event.register(NovoAtlasRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("single_image"), () -> SingleImageSampler.CODEC);
+            event.register(NovoAtlasRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("multi_image_rectangle"), () -> MultiImageRectangleSampler.CODEC);
+            event.register(NovoAtlasRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("multi_image_rectangle/template"), () -> MultiImageRectangleTemplateSampler.CODEC);
+            event.register(NovoAtlasRegistries.IMAGE_SAMPLER_TYPE, NovoAtlas.id("multi_image_rectangle/template/ltrb"), () -> LtrbMultiImageSampler.CODEC);
         }
 
         if (event.getRegistryKey() == NovoAtlasRegistries.INTERPOLATOR_TYPE) {
@@ -159,6 +165,33 @@ public final class NovoAtlasNeoForge {
                     PackSource.FEATURE,
                     false,
                     Pack.Position.TOP
+            );
+
+            event.addPackFinders(
+                NovoAtlas.id("resourcepacks/avila-multi-example"),
+                PackType.SERVER_DATA,
+                Component.literal("novoatlas/avila-multi-example"),
+                PackSource.FEATURE,
+                false,
+                Pack.Position.TOP
+            );
+
+            event.addPackFinders(
+                NovoAtlas.id("resourcepacks/avila-multi-template-example"),
+                PackType.SERVER_DATA,
+                Component.literal("novoatlas/avila-multi-template-example"),
+                PackSource.FEATURE,
+                false,
+                Pack.Position.TOP
+            );
+
+            event.addPackFinders(
+                NovoAtlas.id("resourcepacks/avila-multi-template-ltrb-example"),
+                PackType.SERVER_DATA,
+                Component.literal("novoatlas/avila-multi-template-ltrb-example"),
+                PackSource.FEATURE,
+                false,
+                Pack.Position.TOP
             );
         }
     }
