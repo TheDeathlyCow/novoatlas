@@ -42,13 +42,13 @@ It is necessary that the width and height are both even.
 ## Expanding a world
 
 The advantage of the LTRB multi-image sampler is that it is easy to expand the
-boundaries of an  existing world without causing terrain shifts. As an example,
+boundaries of an existing world without causing terrain shifts. As an example,
 suppose that you
 create a 4x4 world and play in it for some time. Then, one day, you decide that
-you want to expand the world to a 5x4 world.
+you want to expand the world to a 6x4 world, expanding to the east.
 
 To do this, all you would have to do, after obtaining the new images, would be to
-set `right` to `2`, and you would be done.
+set `right` to `3`, and you would be done.
 
 The other multi-image samplers assert that the Minecraft origin `(0, 0)` is located at the
 center of the rectangle. Under the same scenario, this would cause NovoAtlas to shift
