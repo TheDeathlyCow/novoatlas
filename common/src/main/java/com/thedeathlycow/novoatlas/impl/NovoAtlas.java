@@ -12,7 +12,6 @@ public final class NovoAtlas {
     public static final String MOD_NAME = "NovoAtlas";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static final boolean ENABLE_EXAMPLE_PACKS = Boolean.parseBoolean(System.getProperty("novoatlas.enable-example-packs"));
-    ;
 
     private static NovoAtlasConfig config = null;
 
