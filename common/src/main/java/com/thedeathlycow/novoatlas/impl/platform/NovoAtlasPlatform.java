@@ -3,6 +3,8 @@ package com.thedeathlycow.novoatlas.impl.platform;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 
+import java.nio.file.Path;
+
 public interface NovoAtlasPlatform {
     /// Gets the name of the current platform
     ///
@@ -37,4 +39,7 @@ public interface NovoAtlasPlatform {
 
     /// Creates a server-side friendly built in registry from a key.
     <T> Registry<T> createBuiltinRegistry(ResourceKey<Registry<T>> key);
+
+    /// Gets the path to the base config directory for the loader.
+    Path getConfigDirectory();
 }

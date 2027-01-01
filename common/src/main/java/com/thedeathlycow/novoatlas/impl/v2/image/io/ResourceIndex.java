@@ -18,6 +18,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.Map;
 
 /// Keeps a map of IDs to resources at the top of each resource stack that is refreshed upon reload.
@@ -68,5 +69,9 @@ public final class ResourceIndex<T> extends SimplePreparableReloadListener<Objec
         updatedIndex.putAll(preparations);
         this.index.clear();
         this.index = updatedIndex;
+
+        if (NovoAtlas.enableDebugLogging()) {
+            NovoAtlas.LOGGER.info("Refreshed resource index for {}", registryId.identifier());
+        }
     }
 }

@@ -7,6 +7,8 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 
+import java.nio.file.Path;
+
 public class NovoAtlasFabricPlatform implements NovoAtlasPlatform {
     @Override
     public String getPlatformName() {
@@ -26,5 +28,10 @@ public class NovoAtlasFabricPlatform implements NovoAtlasPlatform {
     @Override
     public <T> Registry<T> createBuiltinRegistry(ResourceKey<Registry<T>> key) {
         return FabricRegistryBuilder.create(key).attribute(RegistryAttribute.OPTIONAL).buildAndRegister();
+    }
+
+    @Override
+    public Path getConfigDirectory() {
+        return FabricLoader.getInstance().getConfigDir();
     }
 }
