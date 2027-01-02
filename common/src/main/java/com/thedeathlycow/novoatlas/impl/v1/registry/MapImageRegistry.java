@@ -53,7 +53,7 @@ public final class MapImageRegistry<T extends MapImage> extends SimplePreparable
         Map<ResourceKey<T>, T> updatedRegistry = new IdentityHashMap<>();
 
         var converter = MultiFileTypeToIdConverter.registry(registryKey);
-        if (NovoAtlas.LOGGER.isInfoEnabled()) {
+        if (NovoAtlas.enableDebugLogging()) {
             NovoAtlas.LOGGER.info(
                     "Reloading map images for {}, supported image formats are: {}",
                     registryKey.identifier(),
@@ -88,7 +88,10 @@ public final class MapImageRegistry<T extends MapImage> extends SimplePreparable
     protected void apply(Map<ResourceKey<T>, T> preparations, ResourceManager manager, ProfilerFiller profiler) {
         this.registry.clear();
         this.registry.putAll(preparations);
-        NovoAtlas.LOGGER.info("Loaded {} map image(s) for {}", this.registry.size(), registryKey.identifier());
+
+        if (NovoAtlas.enableDebugLogging()) {
+            NovoAtlas.LOGGER.info("Loaded {} map image(s) for {}", this.registry.size(), registryKey.identifier());
+        }
     }
 
     private interface Factory<T extends MapImage> {

@@ -68,5 +68,9 @@ public final class ResourceIndex<T> extends SimplePreparableReloadListener<Objec
         updatedIndex.putAll(preparations);
         this.index.clear();
         this.index = updatedIndex;
+
+        if (NovoAtlas.enableDebugLogging()) {
+            NovoAtlas.LOGGER.info("Refreshed resource index for {}", registryId.identifier());
+        }
     }
 }

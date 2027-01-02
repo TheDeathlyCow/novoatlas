@@ -5,7 +5,10 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.registries.RegistryBuilder;
+
+import java.nio.file.Path;
 
 public class NovoAtlasNeoForgePlatform implements NovoAtlasPlatform {
     @Override
@@ -31,5 +34,10 @@ public class NovoAtlasNeoForgePlatform implements NovoAtlasPlatform {
     @Override
     public <T> Registry<T> createBuiltinRegistry(ResourceKey<Registry<T>> key) {
         return new RegistryBuilder<>(key).create();
+    }
+
+    @Override
+    public Path getConfigDirectory() {
+        return FMLPaths.CONFIGDIR.get();
     }
 }
