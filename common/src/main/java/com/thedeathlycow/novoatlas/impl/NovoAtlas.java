@@ -1,5 +1,6 @@
 package com.thedeathlycow.novoatlas.impl;
 
+import com.google.common.base.Suppliers;
 import com.thedeathlycow.novoatlas.impl.platform.Services;
 import com.thedeathlycow.novoatlas.impl.v2.config.ConfigIO;
 import com.thedeathlycow.novoatlas.impl.v2.config.NovoAtlasConfig;
@@ -7,16 +8,17 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.function.Supplier;
+
 public final class NovoAtlas {
     public static final String MOD_ID = "novoatlas";
     public static final String MOD_NAME = "NovoAtlas";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static final boolean ENABLE_EXAMPLE_PACKS = Boolean.parseBoolean(System.getProperty("novoatlas.enable-example-packs"));
-
-    private static NovoAtlasConfig config = null;
+    private static final Supplier<NovoAtlasConfig> CONFIG_SUPPLIER = Suppliers.memoize(ConfigIO::load);
 
     public static void init() {
-        ConfigIO.load();
+        CONFIG_SUPPLIER.get();
     }
 
     public static Identifier id(String path) {
@@ -32,11 +34,7 @@ public final class NovoAtlas {
     }
 
     public static NovoAtlasConfig getConfig() {
-        if (config == null) {
-            config = ConfigIO.load();
-        }
-
-        return config;
+        return CONFIG_SUPPLIER.get();
     }
 
     public static boolean enableDebugLogging() {
